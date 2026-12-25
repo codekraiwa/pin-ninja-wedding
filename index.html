@@ -276,6 +276,64 @@ nav{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:max(13p
 }
 @media print{.chapter-dust{display:none!important}.scene:not(.cover):before{transform:none;animation:none!important}.js .scene *{opacity:1!important}}
 
+
+/* Scroll-scrubbed depth: artwork moves at a different rate from the page.
+   Separate CSS transform, translate and scale properties preserve the chapter-specific entrances. */
+html.parallax-ready .scene::before{
+  transform-origin:50% 50%;
+  transform:translate3d(var(--parallax-x,0px),var(--parallax-y,0px),0)
+    scale(var(--parallax-scale,1.012)) rotate(var(--parallax-rotate,0deg));
+  animation:none!important;
+  will-change:auto;
+}
+html.parallax-ready .scene.is-near::before{will-change:transform}
+html.parallax-ready .scene.is-active::before{
+  animation:paint-settle var(--settle-time,1.65s) cubic-bezier(.14,.75,.23,1) both!important;
+}
+html.parallax-ready .cover{--settle-time:3.9s;--settle-scale:1.095}
+html.parallax-ready .date-scene{--settle-time:1.9s;--settle-scale:1.033}
+html.parallax-ready .venue{--settle-time:2.45s;--settle-scale:1.055}
+html.parallax-ready .schedule{--settle-time:1.4s;--settle-scale:1.016}
+html.parallax-ready .wish{--settle-time:2.2s;--settle-scale:1.042}
+html.parallax-ready .gallery{--settle-time:2s;--settle-scale:1.028}
+html.parallax-ready .closing{--settle-time:2.7s;--settle-scale:1.048}
+@keyframes paint-settle {
+  from{opacity:.92;scale:var(--settle-scale,1.035)}
+  to{opacity:1;scale:1}
+}
+/* Text and ornamental layers float independently; at the center they return
+   to the exact original layout. The individual chapter animations still play. */
+@supports(translate:0 1px){
+  html.parallax-ready .scene>.content{
+    translate:var(--content-x,0px) var(--content-y,0px);
+  }
+  html.parallax-ready .scene.is-near>.content{will-change:translate}
+  html.parallax-ready .scene>.petals,
+  html.parallax-ready .scene>.chapter-dust{
+    inset:-35px;
+    translate:var(--petals-x,0px) var(--petals-y,0px);
+    overflow:visible;
+  }
+  html.parallax-ready .date-scene .envelope{translate:0 var(--accent-y,0px)}
+  html.parallax-ready .venue .venue-picture{translate:var(--accent-x,0px) var(--accent-y,0px)}
+  html.parallax-ready .wish .portrait{translate:var(--accent-x,0px) var(--accent-y,0px)}
+  html.parallax-ready .gallery .polaroid:nth-child(odd){translate:var(--spread-left,0px) var(--accent-y,0px)}
+  html.parallax-ready .gallery .polaroid:nth-child(even){translate:var(--spread-right,0px) var(--accent-y,0px)}
+  html.parallax-ready .closing .content{scale:var(--closing-scale,1)}
+}
+@media(prefers-reduced-motion:reduce){
+  html.parallax-ready .scene::before{transform:none!important;scale:1!important;animation:none!important}
+  html.parallax-ready .scene>.content,
+  html.parallax-ready .scene .envelope,
+  html.parallax-ready .scene .venue-picture,
+  html.parallax-ready .scene .portrait,
+  html.parallax-ready .scene .polaroid{translate:none!important;scale:1!important}
+}
+@media print{
+  html.parallax-ready .scene::before{transform:none!important;scale:1!important;animation:none!important}
+  html.parallax-ready .scene *{translate:none!important;scale:1!important}
+}
+
 </style>
 </head>
 <body>
@@ -402,6 +460,68 @@ for(const scene of scenes.slice(1)){
 const prev = document.getElementById("prev"), next = document.getElementById("next");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let current = 0, ticking = false;
+
+/* Scroll-driven scene choreography. Positive progress = a scene leaving upward.
+   Measurements are read in one batch, then CSS properties are written once
+   per frame. Transform-only motion avoids layout reflow while scrolling. */
+const CHOREOGRAPHY = {
+  welcome:  {depth:.145,side:-.032,tilt:.20,zoom:.027,lift:13,accent:0,spread:0},
+  date:     {depth:.102,side:.044,tilt:-.48,zoom:.012,lift:10,accent:15,spread:0},
+  venue:    {depth:.153,side:-.027,tilt:.12,zoom:.037,lift:14,accent:12,spread:0},
+  schedule: {depth:.083,side:.008,tilt:0,zoom:.008,lift:7,accent:0,spread:0},
+  wish:     {depth:.124,side:-.039,tilt:.38,zoom:.024,lift:10,accent:10,spread:0},
+  gallery:  {depth:.075,side:.068,tilt:-.43,zoom:.019,lift:9,accent:5,spread:13},
+  rsvp:     {depth:.112,side:-.013,tilt:.08,zoom:.026,lift:8,accent:0,spread:0}
+};
+const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
+const px=n=>n.toFixed(2)+"px";
+let parallaxEnabled=!reduceMotion.matches;
+document.documentElement.classList.toggle("parallax-ready",parallaxEnabled);
+function sceneDepth(scene,rect,vh){
+  const near=rect.bottom > -vh*.16 && rect.top < vh*1.16;
+  scene.classList.toggle("is-near",near);
+  if(!near||!parallaxEnabled)return;
+  const c=CHOREOGRAPHY[scene.id];
+  if(!c)return;
+  const w=Math.max(1,rect.width),h=Math.max(1,rect.height);
+  const p=clamp((vh*.5-(rect.top+rect.bottom)*.5)/Math.max(vh,h),-1.2,1.2);
+  // The drifting lateral path bends slightly across the center of each scene.
+  const sway=Math.sin(p*Math.PI*.63);
+  const dx=w*c.side*sway,dy=vh*c.depth*p;
+  const tilt=c.tilt*sway;
+  const a=Math.abs(tilt*Math.PI/180),s=Math.sin(a),co=Math.cos(a);
+  // Overscan changes with scroll displacement so that no empty canvas is exposed.
+  const overscan=Math.max(
+    ((w+2*Math.abs(dx))*co+(h+2*Math.abs(dy))*s)/w,
+    ((h+2*Math.abs(dy))*co+(w+2*Math.abs(dx))*s)/h,
+    1
+  )+.012+c.zoom*Math.abs(p);
+  const drift=clamp(p,-1,1);
+  const properties={
+    "--parallax-x":px(dx),"--parallax-y":px(dy),
+    "--parallax-scale":overscan.toFixed(4),"--parallax-rotate":tilt.toFixed(3)+"deg",
+    "--content-x":px(-dx*.10),"--content-y":px(-drift*c.lift),
+    "--petals-x":px(-dx*.35),"--petals-y":px(-drift*26),
+    "--accent-x":px(-drift*c.accent*.6),"--accent-y":px(-drift*c.accent),
+    "--spread-left":px(-c.spread*drift),"--spread-right":px(c.spread*drift),
+    "--closing-scale":(1-.018*Math.abs(drift)).toFixed(4),
+    "--scroll-progress":p.toFixed(4)
+  };
+  for(const [key,val] of Object.entries(properties)){
+    if(scene.style.getPropertyValue(key)!==val)scene.style.setProperty(key,val);
+  }
+}
+function scheduleMotionFrame(){
+  if(!ticking){ticking=true;requestAnimationFrame(nearest)}
+}
+function motionPreference(){
+  parallaxEnabled=!reduceMotion.matches;
+  document.documentElement.classList.toggle("parallax-ready",parallaxEnabled);
+  scheduleMotionFrame();
+}
+if(reduceMotion.addEventListener)reduceMotion.addEventListener("change",motionPreference);
+else if(reduceMotion.addListener)reduceMotion.addListener(motionPreference);
+
 function activate(index) {
   current = index;
   scenes.forEach((scene,i)=>scene.classList.toggle("is-active",i===index));
@@ -409,10 +529,13 @@ function activate(index) {
   prev.disabled=index===0;next.disabled=index===scenes.length-1;
 }
 function nearest() {
-  const mid=window.innerHeight/2;
-  let best=0, distance=Infinity;
-  scenes.forEach((scene,i)=>{const rect=scene.getBoundingClientRect();const d=Math.abs((rect.top+rect.bottom)/2-mid);if(d<distance){distance=d;best=i}});
-  activate(best);ticking=false;
+  const vh=Math.max(1,window.innerHeight),mid=vh/2;
+  const rects=scenes.map(scene=>scene.getBoundingClientRect());
+  let best=0,distance=Infinity;
+  rects.forEach((rect,i)=>{const d=Math.abs((rect.top+rect.bottom)/2-mid);if(d<distance){distance=d;best=i}});
+  rects.forEach((rect,i)=>sceneDepth(scenes[i],rect,vh));
+  if(best!==current||!scenes[best].classList.contains("is-active"))activate(best);
+  ticking=false;
 }
 function go(index) {
   if(index<0||index>=scenes.length)return;
@@ -420,8 +543,10 @@ function go(index) {
 }
 document.querySelectorAll("[data-go]").forEach(button=>button.addEventListener("click",()=>go(Number(button.dataset.go))));
 prev.addEventListener("click",()=>go(current-1));next.addEventListener("click",()=>go(current+1));
-window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(nearest)}},{passive:true});
-window.addEventListener("resize",nearest);nearest();
+window.addEventListener("scroll",scheduleMotionFrame,{passive:true});
+window.addEventListener("resize",scheduleMotionFrame,{passive:true});
+if(window.visualViewport)window.visualViewport.addEventListener("resize",scheduleMotionFrame,{passive:true});
+nearest();
 document.querySelectorAll("[data-photo]").forEach(el=>{
   const label=el.dataset.label, path=CONFIG.photos[el.dataset.photo];
   const holder=document.createElement("span");holder.className="holder";holder.textContent=label;el.append(holder);

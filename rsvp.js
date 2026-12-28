@@ -7,61 +7,81 @@ if (!area) return;
 const css = document.createElement('style');
 css.textContent = `
 html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
-#rsvp .rsvp{padding:16px 0;margin:18px auto 6px}
-#rsvp .rsvp .action{margin:0;min-height:49px;padding-inline:30px;font-size:16px;gap:12px}
-#rsvp .rsvp p{margin:10px 0 0;font-size:14px;color:var(--umber)}
-#pn-reply{color:var(--ink);background:#fcf8f0;padding:0;border:1px solid #dbc9af;border-radius:22px;width:min(458px,calc(100% - 22px));max-width:none;max-height:calc(100dvh - 22px);margin:auto;font:400 16px/1.55 var(--body);box-shadow:0 12px 80px #3d271d42;overscroll-behavior:contain}
-#pn-reply::backdrop{background:#37211370;backdrop-filter:blur(5px)}
+#rsvp .rsvp{padding:14px 0;margin:16px auto 5px}
+#rsvp .rsvp .action{margin:0;min-height:50px;padding:10px 24px;font-size:16px;gap:11px}
+#rsvp .rsvp p{margin:9px 0 0;font-size:14px;color:var(--umber)}
+#pn-reply{--wine:#743f39;--line:#ddccb5;--soft:#7b614e;--gutter:clamp(17px,5.3vw,27px);--room:calc(100vh - 24px);--room:min(calc(100dvh - 24px),var(--avail,100dvh));color:var(--ink);background:linear-gradient(#f7efdf,#fffaf2 116px);padding:0;border:1px solid #d3bd9e;border-radius:22px;width:min(452px,calc(100% - 22px));max-width:none;max-height:none;margin:auto;font:400 16px/1.5 var(--body);box-shadow:0 14px 70px #40241545,inset 0 0 0 4px #fff9ed,inset 0 0 0 5px #eadcc9;overscroll-behavior:contain}
+#pn-reply::backdrop{background:#35221980;backdrop-filter:blur(6px)}
 #pn-reply [hidden]{display:none!important}
 #pn-reply *{box-sizing:border-box}
-#pn-reply form{margin:auto;max-height:calc(100dvh - 24px);display:flex;flex-direction:column}
-#pn-reply header{background:linear-gradient(#f5ebda,#fcf8f0);text-align:center;padding:16px 0 10px;position:relative}
-#pn-reply header i{font:italic 600 26px/1.15 var(--display);color:var(--umber)}
-#pn-reply button{color:inherit;min-height:46px;border:0;background:transparent;touch-action:manipulation}
-#pn-reply .x{position:absolute;top:5px;right:4px;width:46px;font:28px Georgia;color:#72513d}
-#pn-reply .meter{display:flex;justify-content:center;gap:5px;margin-top:10px}
-#pn-reply .meter b{width:34px;height:3px;border-radius:4px;background:#e7d9c5}
-#pn-reply .meter b.on{background:#996b46}
-#pn-reply .pages{padding:3px clamp(16px,5vw,28px) 16px;overflow:auto;overscroll-behavior:contain;scroll-padding-block:16px}
-#pn-reply h2{margin:4px auto 14px;text-align:center;font:500 22px/1.35 var(--body);outline:0}
-#pn-reply h2 em{display:block;font:italic 500 23px/1.3 var(--display);color:#855f42;margin-top:4px}
+#pn-reply form{margin:auto;max-height:var(--room);display:flex;flex-direction:column}
+#pn-reply button{color:inherit;min-height:44px;border:0;background:transparent;touch-action:manipulation;padding:0}
+#pn-reply header{display:grid;grid-template-columns:52px 1fr 52px;text-align:center;align-items:center;margin:7px 8px 0;flex:none}
+#pn-reply header i{font:italic 600 25px/1.15 var(--display);color:var(--umber)}
+#pn-reply .lang{font-size:14px;color:var(--soft);text-decoration:underline;text-underline-offset:4px}
+#pn-reply .x{font:27px Georgia;color:var(--umber)}
+#pn-reply .meter{display:flex;gap:5px;margin:4px var(--gutter) 0}
+#pn-reply .meter b{flex:1;height:3px;border-radius:4px;background:#eadfce}
+#pn-reply .meter b.on{background:#a77b51}
+#pn-reply .pages{padding:16px var(--gutter) 17px;overflow:auto;overscroll-behavior:contain;scroll-padding-block:12px;scrollbar-width:thin}
+#pn-reply .pages>div{margin:0}
+#pn-reply h2{margin:0;font:500 clamp(20px,5.45vw,23px)/1.4 var(--body);letter-spacing:0;outline:none}
+#pn-reply .intro,#pn-reply .thanks{text-align:center;padding:0 0 7px}
+#pn-reply .art{width:155px;height:103px;display:block;margin:0 auto 13px;overflow:visible}
+#pn-reply .date{font:italic 500 23px/1.25 var(--display);color:var(--wine);margin:4px 0 0}
+#pn-reply .pn-place{font-size:14px;color:var(--soft);margin:2px 0 20px}
+#pn-reply .choose{width:100%;min-height:53px;border:1px solid #be9e79;border-radius:13px;display:flex;align-items:center;gap:9px;padding:10px 14px;font-weight:500;line-height:1.35;text-align:left;background:#fffdf8;color:var(--umber)}
+#pn-reply .choose+.choose{margin-top:10px}
+#pn-reply svg.icon{flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#pn-reply .choose svg:last-child{margin-left:auto;width:17px}
+#pn-reply .sub{font-size:14px;color:var(--soft);margin:3px 0 0}
 #pn-reply label,#pn-reply legend{display:block;font-weight:500;font-size:15px;padding:0}
-#pn-reply label,#pn-reply fieldset{margin:14px 0 0}
-#pn-reply small{font-weight:400;font-size:13px;color:#765e4f}
-#pn-reply input,#pn-reply textarea{display:block;width:100%;min-height:46px;border-radius:10px;border:1px solid #cbb79c;background:#fffdf9;color:var(--ink);font:400 16px/1.45 var(--body);padding:10px 12px;margin-top:5px;resize:vertical}
-#pn-reply :is(input,textarea):focus{outline:2px solid #99724e;outline-offset:0}
+#pn-reply .field,#pn-reply fieldset{margin:14px 0 0}
+#pn-reply small{font-weight:400;font-size:13px;color:var(--soft);margin-inline-start:5px}
+#pn-reply input,#pn-reply textarea{display:block;width:100%;min-height:46px;border-radius:10px;border:1px solid #cdb89d;background:#fffefa;color:var(--ink);font:400 16px/1.45 var(--body);padding:10px 12px;margin-top:5px;resize:vertical}
+#pn-reply input::placeholder,#pn-reply textarea::placeholder{color:#8c7c6a;font-weight:400}
+#pn-reply :is(input,textarea):focus{outline:2px solid #9b734f;outline-offset:0}
 #pn-reply fieldset{padding:0;border:0;min-width:0}
 #pn-reply .row{display:flex;gap:7px;margin-top:6px}
-#pn-reply .row label{position:relative;flex:1;text-align:center;margin:0;cursor:pointer}
-#pn-reply .row input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
-#pn-reply .row span{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fffcf6;min-height:54px;height:100%;border:1px solid #cfbc9f;border-radius:12px;font-size:15px;line-height:1.4;padding:7px 1px}
-#pn-reply .row input:checked+span{background:#f0e0c8;color:#53351e;border-color:#815636;box-shadow:inset 0 0 0 1px #815636}
+#pn-reply .row label{position:relative;flex:1;text-align:center;margin:0;cursor:pointer;min-width:0}
+#pn-reply .row input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer;z-index:1}
+#pn-reply .row span{display:flex;align-items:center;justify-content:center;background:#fffdf7;min-height:46px;height:100%;border:1px solid #cfbc9f;border-radius:10px;font-size:15px;line-height:1.25;padding:6px 2px;transition:background .14s,color .14s}
+#pn-reply .sizes span{font-size:18px}
+#pn-reply .row input:checked+span{background:#715039;color:#fffaf0;border-color:#715039}
 #pn-reply .row input:focus-visible+span{outline:3px solid var(--umber);outline-offset:2px}
-#pn-reply .choice{flex-direction:column;margin:25px 0 10px;gap:12px}
-#pn-reply .choice span{padding:13px 8px;font-size:17px}
-#pn-reply .choice small{font:italic 500 20px var(--display)}
-#pn-reply .count{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:16px;font-size:15px;font-weight:500}
-#pn-reply .count small{display:block}
-#pn-reply .counter{display:flex;align-items:center;border:1px solid #cbb79c;border-radius:99px;background:#fffdf8}
-#pn-reply .counter button{font-size:23px;width:44px}
-#pn-reply output{width:26px;text-align:center;font-size:18px}
-#pn-reply button:disabled{opacity:.4;cursor:default}
-#pn-reply footer{padding:12px clamp(16px,5vw,28px) max(16px,env(safe-area-inset-bottom));box-shadow:0 -5px 20px #55362109;border-top:1px solid #e9ddca}
-#pn-reply .controls{display:flex;gap:16px}
-#pn-reply .send{background:var(--umber);color:#fffaf0;font-weight:500;flex:1;border-radius:40px;min-height:49px}
-#pn-reply .notice{color:#963e32;font-size:14px;text-align:center;margin:0 0 8px}
-#pn-reply .summary{padding:13px 14px;background:#f3eadc;text-align:center;border-radius:12px;overflow-wrap:anywhere;white-space:pre-line;font-size:15px}
-#pn-reply .note{font-size:13px;line-height:1.6;color:#785c49;margin:16px 0 0;text-align:center}
-#pn-reply .thanks{text-align:center;padding-block:18px}
-#pn-reply svg{width:70px;stroke:#8b5547;fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:250}
+#pn-reply .plus{margin-top:12px;padding-inline-start:13px;border-left:2px solid #d5b791}
+#pn-reply .plus label+label{margin-top:9px}
+#pn-reply .foodToggle{margin-top:8px;display:flex;align-items:center;gap:7px;font-weight:500;font-size:15px;color:var(--wine);text-align:left;width:100%}
+#pn-reply .foodToggle b{font:23px Georgia;margin-left:auto}
+#pn-reply .foodBox textarea{margin-top:0}
+#pn-reply button:disabled{opacity:.64;cursor:default}
+#pn-reply footer{padding:12px var(--gutter) max(17px,env(safe-area-inset-bottom));margin:0 5px;box-shadow:0 -5px 20px #55362107;border-top:1px solid #ebdfce}
+#pn-reply .controls{display:flex;gap:16px;align-items:center}
+#pn-reply .back{font-size:15px;min-width:52px}
+#pn-reply .send,#pn-reply .accept{background:var(--wine);color:#fffaf0;border-color:var(--wine)}
+#pn-reply .send{font-weight:500;flex:1;border-radius:12px;min-height:49px;padding:6px}
+#pn-reply .notice{color:#962d28;font-size:14px;text-align:center;margin:0 0 8px}
+#pn-reply .summary{margin:14px 0 18px;padding:14px 15px;background:#f6ecdd;border:1px solid #e7d8c4;border-radius:13px;overflow-wrap:anywhere}
+#pn-reply .summary strong{display:block;font-size:18px;font-weight:600;color:#653e32;border-bottom:1px dashed #cdb493;margin-bottom:10px;padding-bottom:9px}
+#pn-reply .summary div{display:flex;justify-content:space-between;gap:9px;font-size:15px;margin:6px 0 0}
+#pn-reply .summary span{color:var(--soft);flex:none}
+#pn-reply .summary b{text-align:right;font-weight:500;white-space:pre-line}
+#pn-reply .note{font-size:13px;line-height:1.55;color:#785c49;margin:12px 0 0;text-align:center}
+#pn-reply .thanks{padding-block:18px;overflow-wrap:anywhere}
+#pn-reply .thanks p{margin:10px 0 0;white-space:pre-line}
+#pn-reply .thanks svg{width:68px;stroke:var(--wine);fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:250}
 @media(prefers-reduced-motion:no-preference){
- #pn-reply[open],#pn-reply .pages>div:not([hidden]){animation:pn-in .3s ease-out}
+ #pn-reply[open],#pn-reply .pages>div:not([hidden]){animation:pn-in .24s ease-out}
  #pn-reply .thanks:not([hidden]) svg{animation:pn-ink 1.4s ease-out}
- @keyframes pn-in{from{opacity:0;transform:translateY(8px)}}
+ #pn-reply .art .note-paper{animation:pn-lift .8s ease-out both}
+ @keyframes pn-in{from{opacity:0;transform:translateY(6px)}}
  @keyframes pn-ink{from{stroke-dashoffset:250}}
+ @keyframes pn-lift{from{transform:translateY(18px)}}
 }
-@media(max-width:360px){#pn-reply .controls{gap:8px}#pn-reply .controls button{font-size:14px}#pn-reply .row span{font-size:14px}#pn-reply .count{font-size:14px}#pn-reply .counter button{width:42px}#pn-reply .summary{font-size:14px}}
-@media(max-height:550px){#pn-reply header{padding:6px 0}#pn-reply .meter{display:none}#pn-reply footer{padding-block:7px}}
+@media(max-width:360px){#pn-reply .controls{gap:8px}#pn-reply .row span{font-size:14px}#pn-reply .choose{padding:10px;gap:7px;font-size:15px}#pn-reply .art{width:126px;height:85px}#pn-reply .summary div{font-size:14px}}
+@media(max-height:620px){#pn-reply .pages{padding-block:10px}#pn-reply footer{padding-block:9px}#pn-reply .field,#pn-reply fieldset{margin-top:10px}}
+#pn-reply.tight header,#pn-reply.tight .meter{display:none}
+#pn-reply.tight footer{padding-block:7px}
 `;
 document.head.append(css);
 area.innerHTML = '<button type="button" class="action solid" aria-haspopup="dialog">ตอบรับคำเชิญ <span lang="en">RSVP</span></button><p>กรุณาตอบภายใน 1 กุมภาพันธ์ 2570</p>';
@@ -71,98 +91,183 @@ modal.id='pn-reply';
 modal.setAttribute('aria-label','ตอบรับคำเชิญ Pin & Ninja');
 modal.innerHTML=`
 <form novalidate>
- <header><i>Pin &amp; Ninja</i><button type="button" class="x" aria-label="ปิด">×</button><div class="meter" aria-hidden="true"><b></b><b></b><b></b></div></header>
+ <header><button type="button" class="lang">EN</button><i>Pin &amp; Ninja</i><button type="button" class="x" aria-label="ปิด">×</button></header>
+ <div class="meter" aria-hidden="true"><b></b><b></b><b></b></div>
  <div class="pages">
-  <div>
-   <h2 tabindex="-1">มาฉลองด้วยกันไหมคะ<em>Will you join us?</em></h2>
-   <p class="note">28 มีนาคม 2570 · Eastin Grand Hotel Phayathai</p>
-   <div class="row choice" role="radiogroup" aria-label="การเข้าร่วมงาน">
-   <label><input type="radio" name="attendance" value="yes"><span>ยินดีไปร่วมงาน<small>Joyfully accept</small></span></label>
-   <label><input type="radio" name="attendance" value="no"><span>ขอส่งความยินดีจากทางไกล<small>Regretfully decline</small></span></label>
-   </div>
+  <div class="intro">
+   <svg class="art" viewBox="0 0 170 110" aria-hidden="true">
+    <ellipse cx="85" cy="103" rx="55" ry="4" fill="#e9ddca" opacity=".65"/>
+    <g stroke="#a67b52" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round">
+     <path d="M29 44 81 6Q85 3 89 6L141 44V98H29Z" fill="#e4ca9f"/>
+     <g class="note-paper"><rect x="42" y="12" width="86" height="74" rx="2" fill="#fffcf5"/><rect x="46" y="16" width="78" height="66" fill="none" stroke="#e3ccaa"/><svg x="60" y="20" width="50" height="33" viewBox="54 70 876 576"><use href="#pn-original"/></svg></g>
+     <path d="M29 44 85 74 141 44V99H29Z" fill="#f4dfbd"/>
+     <path d="M29 99 81 65Q85 62 89 65L141 99Z" fill="#fbead1"/>
+     <path d="M16 37 13 31M12 43 4 41M151 36l5-8M155 43l9-3" fill="none"/>
+    </g>
+    <circle cx="85" cy="69" r="11" fill="#85453b"/><circle cx="85" cy="69" r="8.8" fill="none" stroke="#bf8b72"/>
+    <path d="M85 74C72 65 84 63 85 68C88 61 96 67 85 74Z" fill="#fff0da"/>
+   </svg>
+   <h2 tabindex="-1" data-en="Will you join us?">มาฉลองด้วยกันไหมคะ</h2>
+   <p class="date">Sunday, 28 March 2027</p>
+   <p class="pn-place">Eastin Grand Hotel Phayathai</p>
+   <button class="choose accept" type="button" data-answer="yes"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21C-8 7 7-2 12 8 17-2 32 7 12 21Z"/></svg><span data-en="I’ll be there">ยินดีไปร่วมงาน</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+   <button class="choose" type="button" data-answer="no"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m2 10 19-7-6 18-4-8Zm9 3L21 3"/></svg><span data-en="Sending my love from afar">ส่งความยินดีจากทางไกล</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
   </div>
   <div hidden>
-   <h2 tabindex="-1">ข้อมูลของคุณ<em>Guest details</em></h2>
+   <h2 tabindex="-1" data-en="Your details">ข้อมูลของคุณ</h2>
    <input hidden tabindex="-1" name="website" autocomplete="off">
-   <label>ชื่อและนามสกุล <small>Full name</small><input name="guest" maxlength="100" autocomplete="name" enterkeyhint="next" required></label>
-   <label class="phone">เบอร์โทรศัพท์ <small>Mobile</small><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" required></label>
-   <fieldset><legend>คุณเป็นแขกของใคร <small>Guest of</small></legend>
+   <label class="field"><span data-en="Nickname">ชื่อเล่น</span><input name="guest" maxlength="100" autocomplete="nickname" placeholder="ชื่อที่เราเรียกกัน" data-hint="What do we call you?" enterkeyhint="next" required></label>
+   <label class="phone field"><span data-en="Mobile number">เบอร์โทรศัพท์</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" enterkeyhint="done" required></label>
+   <fieldset><legend data-en="Guest of">คุณเป็นแขกของใคร</legend>
    <div class="row">
-   <label><input type="radio" name="side" value="ปิ่น"><span>ปิ่น<small>Pin</small></span></label>
-   <label><input type="radio" name="side" value="นินจา"><span>นินจา<small>Ninja</small></span></label>
-   <label><input type="radio" name="side" value="ทั้งคู่"><span>ทั้งคู่<small>Both</small></span></label>
+   <label><input type="radio" name="side" value="ปิ่น"><span data-en="Pin">ปิ่น</span></label>
+   <label><input type="radio" name="side" value="นินจา"><span data-en="Ninja">นินจา</span></label>
+   <label><input type="radio" name="side" value="ทั้งคู่"><span data-en="Both">ทั้งคู่</span></label>
    </div></fieldset>
    <div class="joining">
-   <fieldset><legend>สะดวกมาช่วงไหน <small>Attending</small></legend>
+   <fieldset><legend data-en="When will you join us?">สะดวกมาช่วงไหน</legend>
    <div class="row">
-   <label><input type="radio" name="slot" value="เช้า"><span>พิธีเช้า<small>Morning</small></span></label>
-   <label><input type="radio" name="slot" value="กลางวัน"><span>เลี้ยงกลางวัน<small>Lunch</small></span></label>
-   <label><input type="radio" name="slot" value="ทั้งสองช่วง"><span>ทั้งสองช่วง<small>Both</small></span></label>
+   <label><input type="radio" name="slot" value="เช้า"><span data-en="Morning">พิธีเช้า</span></label>
+   <label><input type="radio" name="slot" value="กลางวัน"><span data-en="Lunch">เลี้ยงกลางวัน</span></label>
+   <label><input type="radio" name="slot" value="ทั้งสองช่วง"><span data-en="Both">ทั้งสองช่วง</span></label>
    </div></fieldset>
-   <div class="count"><div>จำนวนคน<small>รวมคุณด้วย · Incl. you</small></div>
-   <div class="counter"><button type="button" aria-label="ลดจำนวนคน">−</button><output aria-live="polite">1</output><button type="button" aria-label="เพิ่มจำนวนคน">+</button></div></div>
-   <div class="plus"></div>
-   <label>อาหารที่แพ้หรือทานไม่ได้ <small>ถ้ามี</small><textarea name="food" rows="2" maxlength="300" placeholder="Allergies or dietary needs"></textarea></label>
+   <fieldset><legend data-en="Number of guests, including you">มากี่คน รวมคุณด้วย</legend>
+   <div class="row sizes"><label><input name="party" type="radio" value="1" checked><span>1</span></label><label><input name="party" type="radio" value="2"><span>2</span></label><label><input name="party" type="radio" value="3"><span>3</span></label><label><input name="party" type="radio" value="4"><span>4</span></label></div></fieldset>
+   <div class="plus" hidden></div>
+   <button class="foodToggle" aria-expanded="false" type="button" aria-controls="pn-food"><span data-en="Allergies or dietary needs (optional)">แจ้งอาหารที่แพ้หรือทานไม่ได้ (ถ้ามี)</span><b aria-hidden="true">+</b></button>
+   <div class="foodBox" hidden><textarea id="pn-food" aria-label="อาหารที่แพ้หรือทานไม่ได้" name="food" rows="2" maxlength="300" placeholder="เช่น แพ้ถั่ว 1 คน" data-hint="e.g. One guest has a nut allergy"></textarea></div>
    </div>
   </div>
   <div hidden>
-    <h2 tabindex="-1">ฝากข้อความถึงเราสองคน<em>A little wish, a forever memory</em></h2>
+    <h2 tabindex="-1" data-en="Check your reply">ตรวจคำตอบก่อนส่ง</h2>
     <div class="summary"></div>
-    <label>คำอวยพร <small>ไม่บังคับ · Optional</small><textarea name="wish" maxlength="800" rows="4"></textarea></label>
-    <p class="note">ปิ่นกับนินจาจะใช้ข้อมูลนี้เพื่อจัดงานและติดต่อเรื่องงานเท่านั้น</p>
+    <label><span data-en="A note for Pin &amp; Ninja">ฝากข้อความถึงปิ่นกับนินจา</span><small data-en="Optional">ไม่บังคับ</small><textarea name="wish" maxlength="800" rows="3" placeholder="เขียนคำอวยพรได้ตรงนี้เลย ♡" data-hint="A little wish for us ♡"></textarea></label>
+    <p class="note" data-en="We’ll only use your details to plan the wedding and contact you about the day.">เราใช้ข้อมูลนี้เพื่อจัดงานและติดต่อเรื่องงานแต่งเท่านั้น</p>
   </div>
   <div hidden class="thanks">
     <svg viewBox="0 0 80 70" aria-hidden="true"><path d="M41 60C28 50 2 33 10 16S38 9 40 24C46 5 67 3 71 18S58 48 34 64"/></svg>
-    <h2 tabindex="-1">ขอบคุณที่ตอบกลับนะคะ<em>With love, Pin &amp; Ninja</em></h2>
-    <p></p>
+    <h2 tabindex="-1"></h2><p></p>
+    <div class="date">With love, Pin &amp; Ninja</div>
   </div>
  </div>
- <footer><p class="notice" hidden role="alert"></p><div class="controls"><button type="button" class="back" hidden>ย้อนกลับ</button><button type="submit" class="send">ถัดไป</button></div></footer>
+ <footer hidden><p class="notice" hidden role="alert"></p><div class="controls"><button type="button" class="back" data-en="Back">ย้อนกลับ</button><button type="submit" class="send">ถัดไป</button></div></footer>
 </form>`;
 document.body.append(modal);
 
 const $=s=>modal.querySelector(s), f=$('form'), fields=f.elements;
 const pages=$('.pages'), send=$('.send'), back=$('.back'), close=$('.x'), notice=$('.notice');
 const open=area.querySelector('button');
-const [minus,plus]=modal.querySelectorAll('.counter button');
-let step=0,count=1,pending=false,attempt='',requestId='';
-const joining=()=>fields.attendance.value==='yes';
+let step=0,count=1,pending=false,attempt='',requestId='',yes=false,en=false,receipt;
+const t=(th,english)=>en?english:th;
+const joining=()=>yes;
 const error=(msg,field)=>{
   notice.textContent=msg;
   notice.hidden=!msg;
-  if(field){field.focus({preventScroll:true});field.scrollIntoView({block:'center',behavior:'instant'});}
+  modal.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
+  if(field){
+    field.setAttribute('aria-invalid','true');
+    field.focus({preventScroll:true});
+    field.scrollIntoView({block:'center',behavior:'instant'});
+  }
 };
-function quantity(n){
-  count=Math.max(1,Math.min(n,4));
-  $('output').value=count;
-  minus.disabled=count===1;
-  plus.disabled=count===4;
+for(let i=1;i<4;i++){
+ const label=document.createElement('label');
+ label.innerHTML='<span data-en="Guest '+i+'’s nickname">ชื่อเล่นผู้ติดตามคนที่ '+i+'</span><input name="extra'+i+'" maxlength="100" autocomplete="off" required>';
+ $('.plus').append(label);
+}
+function quantity(){
+  count=Number(fields.party.value);
+  $('.plus').hidden=count===1;
   [...$('.plus').children].forEach((label,i)=>{
     label.hidden=i>=count-1;
     label.querySelector('input').disabled=label.hidden;
   });
-  error('');
 }
-for(let i=1;i<4;i++){
- const label=document.createElement('label');
- label.innerHTML='ชื่อผู้ติดตามคนที่ '+i+' <small>Guest '+i+'</small><input name="extra'+i+'" maxlength="100" autocomplete="off" required>';
- $('.plus').append(label);
+$('.sizes').onchange=()=>{
+  quantity();
+  if(count>1) $('.sizes').parentElement.scrollIntoView({block:'start',behavior:'instant'});
+};
+function showFood(visible){
+  $('.foodToggle').setAttribute('aria-expanded',String(visible));
+  $('.foodToggle b').textContent=visible?'−':'+';
+  $('.foodBox').hidden=!visible;
+  if(visible)fields.food.focus();
+  else if(fields.food.value.trim()) $('.foodToggle b').textContent='✓';
 }
-minus.onclick=()=>quantity(count-1);
-plus.onclick=()=>{quantity(count+1);$('.plus').children[count-2].scrollIntoView({block:'nearest'});};
+$('.foodToggle').onclick=()=>showFood($('.foodBox').hidden);
+const translate={'นินจา':'Ninja','ปิ่น':'Pin','ทั้งคู่':'Both','เช้า':'Morning','กลางวัน':'Lunch','ทั้งสองช่วง':'Morning & lunch'};
+const slotName=v=>t({'เช้า':'พิธีเช้า','กลางวัน':'เลี้ยงกลางวัน','ทั้งสองช่วง':'ทั้งสองช่วง'}[v],translate[v]);
+function summary(p){
+  const box=$('.summary');
+  box.replaceChildren();
+  const title=document.createElement('strong');
+  title.textContent=p.yes?slotName(p.slot)+t(' · '+p.count+' คน',' · '+p.count+(p.count===1?' guest':' guests')):t('ไม่สะดวกมาร่วมงาน','Sending love from afar');
+  box.append(title);
+  const line=(label,value)=>{
+    if(!value)return;
+    const row=document.createElement('div'),key=document.createElement('span'),val=document.createElement('b');
+    key.textContent=label;val.textContent=value;
+    row.append(key,val);box.append(row);
+  };
+  line(t('ชื่อเล่น','Nickname'),p.name);
+  line(t('แขกของ','Guest of'),t(p.side,translate[p.side]));
+  line(t('เบอร์โทร','Mobile'),p.phone);
+  line(t('ผู้ติดตาม','Guests'),p.guests.join(', '));
+  line(t('อาหาร','Dietary needs'),p.food);
+}
 function page(index){
   step=index;
   [...pages.children].forEach((node,i)=>node.hidden=i!==index);
   modal.querySelectorAll('.meter b').forEach((bar,i)=>bar.classList.toggle('on',i<=index));
   $('.meter').hidden=index===3;
-  $('.joining').hidden=$('.phone').hidden=!joining();
+  $('footer').hidden=index===0;
+  $('.joining').hidden=$('.phone').hidden=!yes;
   send.disabled=!endpoint&&index===2;
-  back.hidden=index===0||index===3;
-  send.textContent=['ถัดไป · Next','ทบทวน · Review',endpoint?'ยืนยันคำตอบ · Confirm':'ตัวอย่าง · Preview','กลับไปที่การ์ด'][index];
+  back.hidden=index===3;
+  send.textContent=['',t('ตรวจคำตอบ','Review'),endpoint?t('ยืนยันคำตอบ','Confirm RSVP'):t('ตัวอย่างเท่านั้น','Preview only'),t('กลับไปที่การ์ด','Back to invitation')][index];
+  if(index===2)summary(data());
+  if(index===3){
+    $('.thanks h2').textContent=t('ขอบคุณนะ '+receipt.name,'Thank you, '+receipt.name);
+    $('.thanks p').textContent=receipt.yes?t('บันทึกแล้ว · '+slotName(receipt.slot)+' รวม '+receipt.count+' คน\nแล้วเจอกันวันที่ 28 มีนาคมนะคะ','RSVP saved · '+slotName(receipt.slot)+' × '+receipt.count+'\nSee you on 28 March!'):t('ได้รับคำตอบแล้ว ขอบคุณที่ส่งความยินดีมาให้เราค่ะ','Reply saved. Thank you for thinking of us!');
+  }
   pages.scrollTop=0;
   error('');
   pages.children[index].querySelector('h2').focus({preventScroll:true});
 }
+const lang=$('.lang');
+lang.onclick=()=>{
+  en=!en;
+  modal.lang=t('th','en');
+  modal.setAttribute('aria-label',t('ตอบรับคำเชิญ Pin & Ninja','Pin & Ninja RSVP'));
+  lang.textContent=t('EN','ไทย');
+  close.setAttribute('aria-label',t('ปิด','Close'));
+  fields.food.setAttribute('aria-label',t('อาหารที่แพ้หรือทานไม่ได้','Allergies or dietary needs'));
+  modal.querySelectorAll('[data-en]').forEach(el=>{
+    if(!el.dataset.th)el.dataset.th=el.textContent;
+    el.textContent=t(el.dataset.th,el.dataset.en);
+  });
+  modal.querySelectorAll('[data-hint]').forEach(el=>{
+    if(!el.dataset.th)el.dataset.th=el.placeholder;
+    el.placeholder=t(el.dataset.th,el.dataset.hint);
+  });
+  page(step);
+};
+modal.querySelectorAll('[data-answer]').forEach(btn=>btn.onclick=()=>{
+  yes=btn.dataset.answer==='yes';
+  
+  page(1);
+});
+function fitKeyboard(){
+  const view=window.visualViewport;
+  if(!modal.open||!view||view.scale!==1)return;
+  const keyboard=window.innerHeight-view.height>130;
+  modal.classList.toggle('tight',keyboard);
+  modal.style.setProperty('--avail',Math.max(155,view.height-18)+'px');
+  modal.style.top=keyboard?(2*view.offsetTop+view.height-window.innerHeight)+'px':'';
+  if(keyboard&&document.activeElement?.matches('input,textarea'))document.activeElement.scrollIntoView({block:'nearest',behavior:'instant'});
+}
+window.visualViewport?.addEventListener('resize',fitKeyboard);
+window.visualViewport?.addEventListener('scroll',fitKeyboard);
 function data(){
  const yes=joining();
  return {yes,name:fields.guest.value.trim(),phone:yes?fields.phone.value.replace(/[\s().-]/g,''):'',
@@ -171,34 +276,26 @@ function data(){
  food:yes?fields.food.value.trim():'',wish:fields.wish.value.trim(),website:fields.website.value};
 }
 function check(p){
- if(!p.name)return error('ขอชื่อและนามสกุลของคุณด้วยนะคะ',fields.guest);
- if(p.yes&&!/^\+?\d{8,15}$/.test(p.phone))return error('กรุณาตรวจเบอร์โทรศัพท์อีกครั้ง',fields.phone);
- if(!p.side)return error('กรุณาเลือกว่าคุณเป็นแขกของใคร',fields.side[0]);
- if(p.yes&&!p.slot)return error('เลือกช่วงที่สะดวกมาร่วมงานค่ะ',fields.slot[0]);
+ if(!p.name)return error(t('ใส่ชื่อเล่นของคุณก่อนนะคะ','Please enter your nickname.'),fields.guest);
+ if(p.yes&&!/^\+?\d{8,15}$/.test(p.phone))return error(t('กรุณาตรวจเบอร์โทรศัพท์อีกครั้ง','Please check your phone number.'),fields.phone);
+ if(!p.side)return error(t('เลือกว่าคุณเป็นแขกของใคร','Please choose who invited you.'),fields.side[0]);
+ if(p.yes&&!p.slot)return error(t('เลือกช่วงที่สะดวกมาร่วมงาน','Please choose when you’ll join us.'),fields.slot[0]);
  const i=p.guests.indexOf('');
- if(i>=0)return error('กรุณาระบุชื่อผู้ติดตามคนที่ '+(i+1),fields['extra'+(i+1)]);
+ if(i>=0)return error(t('ใส่ชื่อเล่นผู้ติดตามคนที่ '+(i+1),'Please enter guest '+(i+1)+'’s nickname.'),fields['extra'+(i+1)]);
  return true;
 }
-open.onclick=()=>{modal.showModal();page(step);};
+open.onclick=()=>{modal.showModal();fitKeyboard();page(step);};
 close.onclick=()=>modal.close();
 modal.addEventListener('cancel',e=>{if(pending)e.preventDefault();});
 back.onclick=()=>page(step-1);
 f.oninput=()=>error('');
 f.onsubmit=async e=>{
  e.preventDefault();
- if(pending)return;
+ if(pending||step===0)return;
  if(step===3){modal.close();return;}
- if(step===0){
-   if(!fields.attendance.value)return error('กรุณาเลือกคำตอบก่อนค่ะ',fields.attendance[0]);
-   return page(1);
- }
  const p=data();
- if(step===1){
-   if(!check(p))return;
-   $('.summary').textContent=[p.name+' · แขกของ'+p.side,p.yes?p.slot+' · รวม '+p.count+' คน':'ไม่สะดวกมาร่วมงาน',p.phone,...p.guests.map((name,i)=>'ผู้ติดตาม '+(i+1)+' · '+name),p.food?'อาหาร · '+p.food:''].filter(Boolean).join('\n');
-   return page(2);
- }
- if(!endpoint){error('หน้านี้ใช้ดูตัวอย่างเท่านั้น ยังไม่ได้ส่งข้อมูล');return;}
+ if(step===1){if(check(p))page(2);return;}
+ if(!endpoint)return;
  if(!check(p))return page(1);
  const serialized=JSON.stringify(p);
  if(attempt!==serialized){
@@ -206,8 +303,8 @@ f.onsubmit=async e=>{
     attempt=serialized;
  }
  pending=true;
- send.disabled=back.disabled=close.disabled=fields.wish.disabled=true;
- send.textContent='กำลังบันทึก…';
+ lang.disabled=send.disabled=back.disabled=close.disabled=fields.wish.disabled=true;
+ send.textContent=t('กำลังบันทึก…','Saving…');
  error('');
  const controller=new AbortController();
  const timer=setTimeout(()=>controller.abort(),30000);
@@ -216,18 +313,19 @@ f.onsubmit=async e=>{
     headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({...p,id:requestId}),signal:controller.signal});
    const r=await res.json();
    if(!res.ok||r.status!=='saved'||r.id!==requestId)throw Error('no confirmation');
-   $('.thanks p').textContent=p.yes?'บันทึกแล้ว · '+p.slot+' รวม '+p.count+' คน\nแล้วพบกันวันที่ 28 มีนาคมนะคะ':'ได้รับคำตอบแล้ว ขอบคุณที่ส่งความยินดีมาให้เราค่ะ';
-   f.reset();quantity(1);attempt=requestId='';
-   open.textContent='บันทึกคำตอบแล้ว ♡';
+   receipt={yes:p.yes,slot:p.slot,count:p.count,name:p.name};
+   f.reset();quantity();showFood(false);attempt=requestId='';
+   $('.summary').replaceChildren();
+   open.textContent=t('บันทึกคำตอบแล้ว ♡','RSVP saved ♡');
    page(3);
  }catch(err){
-   error('ยังยืนยันการบันทึกไม่ได้ กรุณาลองส่งอีกครั้ง ข้อมูลยังอยู่ครบค่ะ');
-   send.textContent='ลองส่งอีกครั้ง';
+   error(t('ยังยืนยันการบันทึกไม่ได้ ลองส่งอีกครั้งได้เลย ข้อมูลยังอยู่ครบค่ะ','Could not confirm your reply. Your details are still here. Please retry.'));
+   send.textContent=t('ลองส่งอีกครั้ง','Try again');
  }finally{
    clearTimeout(timer);pending=false;
-   send.disabled=back.disabled=close.disabled=fields.wish.disabled=false;
+   lang.disabled=send.disabled=back.disabled=close.disabled=fields.wish.disabled=false;
  }
 };
-quantity(1);
+quantity();
 if(preview)open.click();
 })();

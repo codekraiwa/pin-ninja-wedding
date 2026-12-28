@@ -224,7 +224,7 @@ nav{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:max(13p
 @keyframes seal-shimmer{to{left:130%}}
 .js .date-scene:not(.is-active) .countdown div{opacity:0;transform:translateY(8px)}
 .js .date-scene.is-active .countdown div{animation:count-rise .7s cubic-bezier(.18,.8,.25,1) both;animation-delay:calc(1.15s + var(--i) * .12s)}
-.countdown div:nth-child(1){--i:0}.countdown div:nth-child(2){--i:1}.countdown div:nth-child(3){--i:2}
+.countdown div:nth-child(1){--i:0}.countdown div:nth-child(2){--i:1}.countdown div:nth-child(3){--i:2}.countdown div:nth-child(4){--i:3}
 @keyframes count-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 /* Venue: the arched photograph emerges as if from a painted gateway. */
 .venue .venue-picture{background:#fffaf1;border:1px solid #c6ab82;box-shadow:0 17px 32px #6b563c30,inset 0 0 0 3px #fffcf0}
@@ -405,9 +405,19 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .letter-date sup{vertical-align:.62em;font-size:.52em;line-height:0;letter-spacing:0;margin-left:.04em}
 .letter .th{font-size:clamp(12px,4cqi,15px);line-height:1.55;margin-top:6px}
 
-.letter .countdown{display:grid;grid-template-columns:repeat(3,1fr);gap:0;width:66cqi;max-width:248px;margin-top:clamp(14px,4.7cqi,20px);padding-top:clamp(12px,4cqi,17px);border-top:1px solid #bc9b6f66}
-.letter .countdown strong{font-size:clamp(22px,7.45cqi,30px);font-weight:400;line-height:1.05;font-variant-numeric:lining-nums tabular-nums}
-.letter .countdown small{font-size:clamp(9px,2.75cqi,10.5px);line-height:1.3;letter-spacing:.13em;font-weight:500;margin-top:5px}
+.letter .countdown{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;width:96%;max-width:302px;margin-top:clamp(14px,4.7cqi,20px);padding-top:clamp(12px,4cqi,17px);border-top:1px solid #bc9b6f66}
+.letter .countdown>div{position:relative;min-width:0}
+.letter .countdown strong{display:flex;justify-content:center;overflow:hidden;font-size:clamp(22px,7.45cqi,30px);font-weight:400;line-height:1.08;font-variant-numeric:lining-nums tabular-nums}
+.letter .countdown small{font-size:clamp(9px,2.75cqi,10.5px);line-height:1.3;letter-spacing:.1em;font-weight:500;margin-top:5px}
+.countdown strong span{display:block;flex:0 0 .51em;text-align:center;position:relative}
+.countdown>div+div:before{content:"";position:absolute;width:3px;height:3px;left:-1.5px;top:clamp(10px,3.65cqi,14px);background:#b5915e;transform:rotate(45deg)}
+@media(prefers-reduced-motion:no-preference){
+  .date-scene.is-active .countdown:not(.finished):before{content:"";position:absolute;inset:-2px 0 auto;height:3px;background:radial-gradient(ellipse at center,#fffaf0 2%,#d5a45c 21%,transparent 68%) no-repeat;background-size:34% 100%;animation:gold-sweep 4s ease-in-out infinite alternate}
+  .countdown [data-previous]{animation:roll-second .62s cubic-bezier(.25,.72,.18,1)}
+  .countdown [data-previous]:before{content:attr(data-previous);position:absolute;top:100%;left:0;right:0}
+  @keyframes roll-second{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+  @keyframes gold-sweep{from{background-position:-12% center}to{background-position:112% center}}
+}
 @media(max-height:740px){
   .date-scene{padding-top:58px;padding-bottom:83px}
   .date-scene .headline{margin-bottom:31px}
@@ -454,8 +464,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <p class="eyebrow">Sunday</p>
 <time class="letter-date" lang="en" datetime="2027-03-28">March 28<sup>th</sup>, 2027</time>
 <p class="th">วันอาทิตย์ที่ 28 มีนาคม 2570</p>
-<div class="countdown" aria-label="เวลานับถอยหลัง">
-<div><strong id="days">—</strong><small>Days</small></div><div><strong id="hours">—</strong><small>Hours</small></div><div><strong id="minutes">—</strong><small>Mins</small></div>
+<div class="countdown" role="timer" aria-live="off" aria-label="เวลานับถอยหลัง">
+<div><strong id="days">—</strong><small>Days</small></div><div><strong id="hours">—</strong><small>Hours</small></div><div><strong id="minutes">—</strong><small>Mins</small></div><div><strong id="seconds">—</strong><small>Secs</small></div>
 </div>
 </div>
 <div class="env-front"></div><div class="env-seal" aria-hidden="true">P&amp;N</div>
@@ -690,13 +700,41 @@ printImage.addEventListener("touchend",e=>{
   if(Math.abs(dx)>45)showPrint(printIndex-Math.sign(dx));
 },{passive:true});
 if(CONFIG.rsvpUrl){const link=document.getElementById("rsvp-link");link.href=CONFIG.rsvpUrl;link.hidden=false;document.getElementById("rsvp-note").hidden=true}
-function updateCountdown(){
-  const ms=Math.max(0,new Date("2027-03-28T08:00:00+07:00").getTime()-Date.now());
-  document.getElementById("days").textContent=Math.floor(ms/86400000);
-  document.getElementById("hours").textContent=String(Math.floor(ms/3600000)%24).padStart(2,"0");
-  document.getElementById("minutes").textContent=String(Math.floor(ms/60000)%60).padStart(2,"0");
+const weddingTime=Date.parse("2027-03-28T08:00:00+07:00");
+const clock=document.querySelector(".countdown");
+const clockFields=[...clock.querySelectorAll("strong")];
+const datePage=document.getElementById("date");
+let tickHandle;
+function renderDigits(field,value,animate){
+  const digits=String(value).padStart(2,"0");
+  if(field.textContent===digits)return;
+  const sameLength=field.children.length===digits.length;
+  if(!sameLength)field.replaceChildren();
+  [...digits].forEach((digit,i)=>{
+    const previous=field.children[i];
+    if(previous?.textContent===digit)return;
+    const next=document.createElement("span");
+    next.textContent=digit;
+    if(previous && animate)next.dataset.previous=previous.textContent;
+    if(previous)previous.replaceWith(next);
+    else field.append(next);
+  });
 }
-updateCountdown();setInterval(updateCountdown,1000);
+function updateCountdown(allowMotion=false){
+  clearTimeout(tickHandle);
+  if(document.hidden)return;
+  const ms=Math.max(0,weddingTime-Date.now());
+  const remaining=Math.ceil(ms/1000);
+  const parts=[Math.floor(remaining/86400),Math.floor(remaining/3600)%24,Math.floor(remaining/60)%60,remaining%60];
+  const animate=allowMotion && datePage.classList.contains("is-active") && !reduceMotion.matches;
+  clockFields.forEach((field,i)=>renderDigits(field,parts[i],animate));
+  clock.setAttribute("aria-label",parts[0]+" วัน "+parts[1]+" ชั่วโมง "+parts[2]+" นาที "+parts[3]+" วินาที");
+  clock.classList.toggle("finished",remaining===0);
+  if(remaining)tickHandle=setTimeout(()=>updateCountdown(true),(ms%1000||1000)+5);
+}
+document.addEventListener("visibilitychange",()=>updateCountdown());
+window.addEventListener("pageshow",()=>updateCountdown());
+updateCountdown();
 document.getElementById("calendar").addEventListener("click",()=>{
  const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Pin and Ninja//Wedding//EN","CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:pin-ninja-wedding-20270328@codekraiwa.github.io","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,""),"DTSTART:20270328T010000Z","DTEND:20270328T070000Z","SUMMARY:Pin & Ninja Wedding","LOCATION:Eastin Grand Hotel Phayathai","END:VEVENT","END:VCALENDAR"];
  const url=URL.createObjectURL(new Blob([lines.join("\r\n")+"\r\n"],{type:"text/calendar;charset=utf-8"}));

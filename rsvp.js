@@ -61,6 +61,7 @@ html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
  @keyframes pn-in{from{opacity:0;transform:translateY(8px)}}
  @keyframes pn-ink{from{stroke-dashoffset:250}}
 }
+@media(max-width:360px){#pn-reply .controls{gap:8px}#pn-reply .controls button{font-size:14px}#pn-reply .row span{font-size:14px}#pn-reply .count{font-size:14px}#pn-reply .counter button{width:42px}#pn-reply .summary{font-size:14px}}
 @media(max-height:550px){#pn-reply header{padding:6px 0}#pn-reply .meter{display:none}#pn-reply footer{padding-block:7px}}
 `;
 document.head.append(css);
@@ -99,7 +100,7 @@ modal.innerHTML=`
    <label><input type="radio" name="slot" value="กลางวัน"><span>เลี้ยงกลางวัน<small>Lunch</small></span></label>
    <label><input type="radio" name="slot" value="ทั้งสองช่วง"><span>ทั้งสองช่วง<small>Both</small></span></label>
    </div></fieldset>
-   <div class="count"><div>จำนวนคนรวมคุณด้วย<small>Including you</small></div>
+   <div class="count"><div>จำนวนคน<small>รวมคุณด้วย · Incl. you</small></div>
    <div class="counter"><button type="button" aria-label="ลดจำนวนคน">−</button><output aria-live="polite">1</output><button type="button" aria-label="เพิ่มจำนวนคน">+</button></div></div>
    <div class="plus"></div>
    <label>อาหารที่แพ้หรือทานไม่ได้ <small>ถ้ามี</small><textarea name="food" rows="2" maxlength="300" placeholder="Allergies or dietary needs"></textarea></label>
@@ -145,7 +146,7 @@ function quantity(n){
 }
 for(let i=1;i<4;i++){
  const label=document.createElement('label');
- label.innerHTML='ชื่อผู้ติดตามคนที่ '+i+' <small>Guest '+(i+1)+'</small><input name="extra'+i+'" maxlength="100" autocomplete="off" required>';
+ label.innerHTML='ชื่อผู้ติดตามคนที่ '+i+' <small>Guest '+i+'</small><input name="extra'+i+'" maxlength="100" autocomplete="off" required>';
  $('.plus').append(label);
 }
 minus.onclick=()=>quantity(count-1);
@@ -158,7 +159,7 @@ function page(index){
   $('.joining').hidden=$('.phone').hidden=!joining();
   send.disabled=!endpoint&&index===2;
   back.hidden=index===0||index===3;
-  send.textContent=['ถัดไป · Next','ตรวจสอบข้อมูล · Review',endpoint?'ยืนยันคำตอบ · Confirm':'ตัวอย่าง · ยังไม่เปิดรับคำตอบ','กลับไปที่การ์ด'][index];
+  send.textContent=['ถัดไป · Next','ทบทวน · Review',endpoint?'ยืนยันคำตอบ · Confirm':'ตัวอย่าง · Preview','กลับไปที่การ์ด'][index];
   pages.scrollTop=0;
   error('');
   pages.children[index].querySelector('h2').focus({preventScroll:true});
@@ -195,7 +196,7 @@ f.onsubmit=async e=>{
  const p=data();
  if(step===1){
    if(!check(p))return;
-   $('.summary').textContent=[p.name+' · แขกของ'+p.side,p.yes?p.slot+' · รวม '+p.count+' คน':'ไม่สะดวกมาร่วมงาน',p.phone,...p.guests,p.food].filter(Boolean).join('\n');
+   $('.summary').textContent=[p.name+' · แขกของ'+p.side,p.yes?p.slot+' · รวม '+p.count+' คน':'ไม่สะดวกมาร่วมงาน',p.phone,...p.guests.map((name,i)=>'ผู้ติดตาม '+(i+1)+' · '+name),p.food?'อาหาร · '+p.food:''].filter(Boolean).join('\n');
    return page(2);
  }
  if(!endpoint){error('หน้านี้ใช้ดูตัวอย่างเท่านั้น ยังไม่ได้ส่งข้อมูล');return;}

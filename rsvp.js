@@ -1,8 +1,7 @@
 (() => {
 'use strict';
-const endpoint = '';
 const preview= new URLSearchParams(location.search).get('rsvp')==='preview';
-if(!endpoint&&!preview)return;
+const endpoint=preview?'':'https://script.google.com/macros/s/AKfycbwVl3ClYk2Fe2GVAoNlbi_ip9VRjFP4wJEbAxdRUVYUqMfRPbdjvkIwNJmewIGinmjb/exec';
 const area = document.querySelector('#rsvp .rsvp');
 if (!area) return;
 const css = document.createElement('style');

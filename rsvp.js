@@ -257,7 +257,7 @@ modal.innerHTML=`
    <button type="button" class="change-choice" hidden></button>
    <input hidden tabindex="-1" name="website" autocomplete="off">
    <label class="field"><span data-en="Nickname">ชื่อเล่น</span><input name="guest" maxlength="100" autocomplete="nickname" placeholder="ชื่อที่ปิ่นหรือนินจาใช้เรียกคุณ" data-hint="What do Ninja and Pin call you?" enterkeyhint="next" required></label>
-   <label class="phone field"><span data-en="Mobile number">เบอร์โทรศัพท์</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="เช่น 081-234-5678" data-hint="e.g. 081-234-5678" maxlength="22" enterkeyhint="done" required></label>
+   <label class="phone field"><span data-en="Mobile number">เบอร์โทรศัพท์</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="เช่น 081-234-5678" data-hint="e.g. 081-234-5678" maxlength="10" pattern="[0-9]{8,10}" enterkeyhint="done" required></label>
    <div class="party">
     <div class="party-line" role="group" aria-labelledby="pn-size-label">
      <div id="pn-size-label"><span data-en="Party size">มากันกี่คน</span><small data-en="Including you">นับรวมคุณด้วย</small></div>
@@ -588,16 +588,38 @@ window.visualViewport?.addEventListener('scroll',fitKeyboard);
 fields.guest.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&!e.isComposing&&yes){e.preventDefault();fields.phone.focus();}
 });
+// Strip separators before applying the limit, including for pasted Thai numbers.
+const phoneInput=fields.phone;
+const phoneDigits=value=>value.normalize('NFKC')
+  .replace(/[๐-๙]/g,d=>String(d.charCodeAt(0)-0x0e50))
+  .replace(/[^\d+]/g,'').replace(/^\+66(?:0)?(?=\d{8,9}$)/,'0').replace(/\D/g,'');
+phoneInput.addEventListener('paste',event=>{
+  if(!event.clipboardData)return;
+  event.preventDefault();
+  const digits=phoneDigits(event.clipboardData.getData('text/plain'));
+  const start=phoneInput.selectionStart,end=phoneInput.selectionEnd;
+  const room=phoneInput.maxLength-phoneInput.value.length+end-start;
+  if(!digits||room<=0)return;
+  phoneInput.setRangeText(digits.slice(0,room),start,end,'end');
+  phoneInput.dispatchEvent(new Event('input',{bubbles:true}));
+});
+phoneInput.addEventListener('input',()=>{
+  const clean=phoneDigits(phoneInput.value).slice(0,phoneInput.maxLength);
+  if(clean===phoneInput.value)return;
+  const cursor=phoneDigits(phoneInput.value.slice(0,phoneInput.selectionStart)).length;
+  phoneInput.value=clean;
+  phoneInput.setSelectionRange(cursor,cursor);
+});
 function data(){
  const yes=joining();
- return {yes,name:fields.guest.value.trim(),phone:yes?fields.phone.value.replace(/[\s().-]/g,''):'',
+ return {yes,name:fields.guest.value.trim(),phone:yes?phoneInput.value:'',
  side:fields.side.value,slot:yes?fields.slot.value:'',count:yes?count:0,
  guests:yes?Array.from({length:count-1},(_,i)=>fields['extra'+(i+1)].value.trim()):[],
  food:yes?fields.food.value.trim():'',wish:fields.wish.value.trim(),website:fields.website.value};
 }
 function check(p){
  if(!p.name)return error(t('กรุณาใส่ชื่อเล่น','Please enter your nickname.'),fields.guest);
- if(p.yes&&!/^\+?\d{8,15}$/.test(p.phone))return error(t('กรุณาตรวจเบอร์โทรศัพท์อีกครั้ง','Please check your phone number.'),fields.phone);
+ if(p.yes&&!/^\d{8,10}$/.test(p.phone))return error(t('กรุณากรอกเบอร์โทรศัพท์ 8–10 หลัก','Enter a phone number with 8–10 digits.'),fields.phone);
  const i=p.guests.indexOf('');
  if(i>=0)return error(t('กรุณาใส่ชื่อเล่นคนที่ '+(i+2),'Please enter guest '+(i+2)+'’s nickname.'),fields['extra'+(i+1)]);
  if(!p.side)return error(t('เลือกว่าคุณเป็นแขกของใคร','Please choose who invited you.'),fields.side[0]);
@@ -652,7 +674,8 @@ function populate(p){
   f.reset();
   yes=p.yes;
   fields.guest.value=p.name;
-  fields.phone.value=p.phone||'';
+  const savedPhone=phoneDigits(String(p.phone||''));
+  phoneInput.value=savedPhone.length<=phoneInput.maxLength?savedPhone:'';
   fields.side.value=p.side;
   fields.slot.value=p.slot||'';
   fields.food.value=p.food||'';

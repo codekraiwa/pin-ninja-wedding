@@ -54,6 +54,7 @@ html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
 #pn-reply input::placeholder,#pn-reply textarea::placeholder{color:#8c7c6a;font-weight:400}
 #pn-reply :is(input,textarea):focus{outline:2px solid #9b734f;outline-offset:0}
 #pn-reply fieldset{padding:0;border:0;min-width:0}
+#pn-reply .phone-note{display:block;margin:6px 0 0;color:var(--soft);font-size:14px;line-height:1.5}
 #pn-reply .party{margin:11px 0 12px}
 #pn-reply .party-line{font-weight:500;line-height:1.4}
 #pn-reply .party-line small{margin-inline-start:8px;font-size:13px}
@@ -257,7 +258,8 @@ modal.innerHTML=`
    <button type="button" class="change-choice" hidden></button>
    <input hidden tabindex="-1" name="website" autocomplete="off">
    <label class="field"><span data-en="Nickname">ชื่อเล่น</span><input name="guest" maxlength="100" autocomplete="nickname" placeholder="ชื่อที่ปิ่นหรือนินจาใช้เรียกคุณ" data-hint="What do Ninja and Pin call you?" enterkeyhint="next" required></label>
-   <label class="phone field"><span data-en="Mobile number">เบอร์โทรศัพท์</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="เช่น 081-234-5678" data-hint="e.g. 081-234-5678" maxlength="10" pattern="[0-9]{8,10}" enterkeyhint="done" required></label>
+   <label class="phone field"><span data-en="Mobile number">เบอร์โทรศัพท์</span><input name="phone" type="tel" inputmode="numeric" aria-describedby="pn-phone-note" autocomplete="tel-national" placeholder="เช่น 081-234-5678" data-hint="e.g. 081-234-5678" maxlength="10" pattern="[0-9]{8,10}" enterkeyhint="done" required></label>
+   <small hidden class="phone-note" id="pn-phone-note" data-en="We use your number to prevent duplicate replies.">ใช้เบอร์โทรเพื่อป้องกันการตอบซ้ำ</small>
    <div class="party">
     <div class="party-line" role="group" aria-labelledby="pn-size-label">
      <div id="pn-size-label"><span data-en="Party size">มากันกี่คน</span><small data-en="Including you">นับรวมคุณด้วย</small></div>
@@ -528,7 +530,8 @@ function page(index){
   $('.meter').hidden=index===3;
   $('footer').hidden=index===0;
   modal.classList.toggle('details',index===1&&yes);
-  $('.party').hidden=$('.joining').hidden=$('.phone').hidden=!yes;
+  $('.party').hidden=$('.joining').hidden=!yes;
+  $('.phone-note').hidden=yes;
   send.disabled=!endpoint&&index===2;
   back.hidden=index===3;
   send.textContent=['',t('ตรวจคำตอบ','Review'),endpoint?t('ยืนยันคำตอบ','Confirm RSVP'):t('ตัวอย่างเท่านั้น','Preview only'),t('กลับไปที่การ์ด','Back to invitation')][index];
@@ -586,7 +589,7 @@ function fitKeyboard(){
 window.visualViewport?.addEventListener('resize',fitKeyboard);
 window.visualViewport?.addEventListener('scroll',fitKeyboard);
 fields.guest.addEventListener('keydown',e=>{
-  if(e.key==='Enter'&&!e.isComposing&&yes){e.preventDefault();fields.phone.focus();}
+  if(e.key==='Enter'&&!e.isComposing){e.preventDefault();fields.phone.focus();}
 });
 // Strip separators before applying the limit, including for pasted Thai numbers.
 const phoneInput=fields.phone;
@@ -612,14 +615,14 @@ phoneInput.addEventListener('input',()=>{
 });
 function data(){
  const yes=joining();
- return {yes,name:fields.guest.value.trim(),phone:yes?phoneInput.value:'',
+ return {yes,name:fields.guest.value.trim(),phone:phoneInput.value,
  side:fields.side.value,slot:yes?fields.slot.value:'',count:yes?count:0,
  guests:yes?Array.from({length:count-1},(_,i)=>fields['extra'+(i+1)].value.trim()):[],
  food:yes?fields.food.value.trim():'',wish:fields.wish.value.trim(),website:fields.website.value};
 }
 function check(p){
  if(!p.name)return error(t('กรุณาใส่ชื่อเล่น','Please enter your nickname.'),fields.guest);
- if(p.yes&&!/^\d{8,10}$/.test(p.phone))return error(t('กรุณากรอกเบอร์โทรศัพท์ 8–10 หลัก','Enter a phone number with 8–10 digits.'),fields.phone);
+ if(!/^\d{8,10}$/.test(p.phone))return error(t('กรุณากรอกเบอร์โทรศัพท์ 8–10 หลัก','Enter a phone number with 8–10 digits.'),fields.phone);
  const i=p.guests.indexOf('');
  if(i>=0)return error(t('กรุณาใส่ชื่อเล่นคนที่ '+(i+2),'Please enter guest '+(i+2)+'’s nickname.'),fields['extra'+(i+1)]);
  if(!p.side)return error(t('เลือกว่าคุณเป็นแขกของใคร','Please choose who invited you.'),fields.side[0]);
@@ -634,7 +637,7 @@ const remember=value=>{try{if(value)localStorage.setItem(deviceKey,value);else l
 const fromURL=location.hash.startsWith('#edit=')?location.hash.slice(6):'';
 if(fromURL)history.replaceState(null,'',location.pathname+location.search+'#rsvp');
 let access=preview?'':fromURL||getDevice(),revision='',storedOK=true,changed=false;
-const invite=location.origin+location.pathname.replace(/index\.html$/,'')+'?v=edit1';
+const invite=location.origin+location.pathname.replace(/index\.html$/,'')+'?v=edit2';
 const originalButton=open.innerHTML;
 const savedLabel=()=>{
   if(access&&!preview)open.textContent=t('ดูหรือแก้ไขคำตอบ','View or edit RSVP');

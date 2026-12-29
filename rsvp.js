@@ -149,7 +149,10 @@ html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
 #pn-reply .times label:nth-child(3) span{flex-direction:row;gap:9px;padding:6px;min-height:44px}
 #pn-reply .times time{font:500 clamp(13px,3.65vw,15px)/1.3 var(--body);font-variant-numeric:tabular-nums;color:#795439}
 #pn-reply .times input:checked+span{background:linear-gradient(#ffedcd,#f9e6d1)}
-#pn-reply .times input:checked+span b:before{content:"";display:inline-block;width:8px;height:4px;border:solid currentColor;border-width:0 0 2px 2px;transform:translateY(-4px) rotate(-45deg);margin-right:6px}
+#pn-reply .times small{margin:0;font-size:clamp(12px,3.35vw,13px);color:var(--soft)}
+#pn-reply .times small+b{font-size:clamp(13px,3.85vw,16px);line-height:1.5;text-wrap:balance}
+#pn-reply .times input:checked+span small{color:var(--wine);font-weight:500}
+#pn-reply .times input:checked+span :is(small,b):first-child:before{content:"";display:inline-block;width:8px;height:4px;border:solid currentColor;border-width:0 0 2px 2px;transform:translateY(-4px) rotate(-45deg);margin-right:6px}
 #pn-reply .sky{position:absolute;pointer-events:none;top:11px;left:8%;width:84%;height:42px}
 #pn-reply .day-track{display:block;width:100%;height:100%}
 #pn-reply .day-track g path{stroke-dasharray:1;stroke-dashoffset:1}
@@ -338,8 +341,8 @@ modal.innerHTML=`
    <div class="joining">
    <fieldset><legend data-en="When will you join us?">สะดวกมาช่วงไหน</legend>
    <div class="times">
-    <label><input type="radio" name="slot" value="เช้า"><span><b data-en="Morning">พิธีเช้า</b><time></time></span></label>
-    <label><input type="radio" name="slot" value="กลางวัน"><span><b data-en="Lunch">กลางวัน</b><time></time></span></label>
+    <label><input type="radio" name="slot" value="เช้า"><span><small data-en="Morning">ช่วงเช้า</small><b data-en="Engagement">งานหมั้น</b><time></time></span></label>
+    <label><input type="radio" name="slot" value="กลางวัน"><span><small data-en="Lunchtime">ช่วงกลางวัน</small><b data-en="Wedding reception">งานฉลองมงคลสมรส</b><time></time></span></label>
     <label><input type="radio" name="slot" value="ทั้งสองช่วง"><span><b data-en="Both">ทั้งสองช่วง</b><time></time></span></label>
     <div class="sky" aria-hidden="true">
      <svg class="day-track" viewBox="0 0 300 42" preserveAspectRatio="none" fill="none" stroke-linecap="round">
@@ -448,7 +451,7 @@ function showFood(visible){
   else if(fields.food.value.trim()) $('.foodToggle b').textContent='✓';
 }
 $('.foodToggle').onclick=()=>showFood($('.foodBox').hidden);
-const translate={'นินจา':'Ninja','ปิ่น':'Pin','ทั้งคู่':'Both','เช้า':'Morning','กลางวัน':'Lunch','ทั้งสองช่วง':'Morning & lunch'};
+const translate={'นินจา':'Ninja','ปิ่น':'Pin','ทั้งคู่':'Both','เช้า':'Engagement','กลางวัน':'Wedding reception','ทั้งสองช่วง':'Engagement & reception'};
 // Read the programme from the invitation. Keep the saved slot keys unchanged.
 const eventTime=(icon,fallback)=>{
   const value=document.querySelector('.schedule-list img[src$="/'+icon+'.webp"]')?.closest('li')?.querySelector('time')?.textContent.trim();
@@ -462,7 +465,7 @@ const slotTimes={'เช้า':range(morning,morningEnd),'กลางวัน
 modal.querySelectorAll('.times label').forEach(label=>{
   label.querySelector('time').textContent=slotTimes[label.querySelector('input').value];
 });
-const slotName=v=>t({'เช้า':'พิธีเช้า','กลางวัน':'เลี้ยงกลางวัน','ทั้งสองช่วง':'ทั้งสองช่วง'}[v],translate[v]);
+const slotName=v=>t({'เช้า':'งานหมั้น','กลางวัน':'งานฉลองมงคลสมรส','ทั้งสองช่วง':'งานหมั้นและงานฉลองมงคลสมรส'}[v],translate[v]);
 function summary(p){
   const box=$('.summary');
   box.replaceChildren();
@@ -497,7 +500,7 @@ function page(index){
   if(index===3){
     $('.thanks h2').textContent=t('ขอบคุณนะครับ/ค่ะ','Thank you, '+receipt.name);
     $('.thanks p').textContent=receipt.yes
-      ?t('คุณ'+receipt.name+' · '+receipt.count+' คน\n'+slotName(receipt.slot)+' '+slotTimes[receipt.slot]+' น.\nแล้วเจอกันวันที่ 28 มีนาคมนะครับ/ค่ะ','RSVP saved · '+slotName(receipt.slot)+' × '+receipt.count+'\n'+slotTimes[receipt.slot]+'\nSee you on 28 March!')
+      ?t('คุณ'+receipt.name+' · '+receipt.count+' คน\n'+slotName(receipt.slot)+'\n'+slotTimes[receipt.slot]+' น.\nแล้วเจอกันวันที่ 28 มีนาคมนะครับ/ค่ะ','RSVP saved · '+slotName(receipt.slot)+' × '+receipt.count+'\n'+slotTimes[receipt.slot]+'\nSee you on 28 March!')
       :t('ได้รับคำตอบแล้ว ขอบคุณที่ส่งความยินดีมาให้เราครับ/ค่ะ','Reply saved. Thank you for thinking of us!');
   }
   pages.scrollTop=0;

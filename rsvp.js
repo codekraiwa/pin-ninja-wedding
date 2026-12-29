@@ -23,7 +23,18 @@ html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
 #pn-reply .meter{display:flex;gap:5px;margin:4px var(--gutter) 0}
 #pn-reply .meter b{flex:1;height:3px;border-radius:4px;background:#eadfce}
 #pn-reply .meter b.on{background:#a77b51}
-#pn-reply.details form{height:min(752px,var(--room))}
+#pn-reply.details form{height:min(836px,var(--room))}
+#pn-reply.details :is(.field,fieldset){margin-top:10px}
+#pn-reply.details .field input{min-height:45px;padding-block:8px;margin-top:3px}
+#pn-reply.details .sizes span{min-height:45px}
+#pn-reply.details .foodToggle{margin-top:11px;min-height:45px}
+#pn-reply.details .pages{padding-block:10px}
+#pn-reply.details footer{padding-block:9px max(12px,env(safe-area-inset-bottom))}
+@media(max-height:810px){
+ #pn-reply.details .pages>div>h2{font-size:18px}
+ #pn-reply.details :is(.field,fieldset){margin-top:8px}
+ #pn-reply.details footer{padding-block:7px}
+}
 #pn-reply .pages{flex:1 1 auto;min-height:0;padding:14px var(--gutter) 15px;overflow:auto;overflow-anchor:none;overscroll-behavior:contain;scroll-padding-block:10px;scrollbar-width:thin;scrollbar-gutter:stable;padding-right:calc(var(--gutter) - 5px)}
 #pn-reply header,#pn-reply footer,#pn-reply .meter{flex-shrink:0}
 #pn-reply .pages>div{margin:0}
@@ -108,9 +119,12 @@ html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
 #pn-reply .hosts label:nth-of-type(2),#pn-reply .portrait+.portrait{--lean:-9deg}
 #pn-reply .hosts input:checked+span .portrait{transform:rotate(var(--lean,9deg))}
 #pn-reply .little-love{transform:scale(.72)}
-#pn-reply input:checked+span .little-love{transform:translateY(-1px) scale(1.12)}
+#pn-reply input:checked+span .little-love{transform:translateY(-1px) scale(1.04)}
 #pn-reply .times{grid-template-columns:1fr 1fr;border:1px solid #d6bc98;border-radius:14px;overflow:hidden;background:linear-gradient(#faf0df,#fffdf7 65%)}
-#pn-reply .times span{padding:49px 0 8px;gap:1px}
+#pn-reply .times span{padding:54px 0 8px;gap:1px}
+#pn-reply .times label:first-child span{border-top-left-radius:13px}
+#pn-reply .times label:nth-child(2) span{border-top-right-radius:13px}
+#pn-reply .times label:nth-child(3) span{border-radius:0 0 13px 13px}
 #pn-reply .times label:nth-child(2){border-left:1px solid #dfcbab}
 #pn-reply .times label:nth-child(3){grid-column:1/-1;border-top:1px solid #dfcbab}
 #pn-reply .times label:nth-child(3) span{flex-direction:row;gap:9px;padding:6px;min-height:44px}
@@ -143,7 +157,7 @@ html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
  #pn-reply .sun path{animation:pn-rays 28s linear infinite}
  #pn-reply .day-track g path{transition:stroke-dashoffset .42s ease-in-out}
  @keyframes pn-nod{0%{transform:none}44%{transform:translateY(-3px) rotate(var(--lean,9deg)) scale(1.05)}75%{transform:rotate(var(--lean,9deg)) scale(.97)}}
- @keyframes pn-heartbeat{0%{transform:scale(.4)}55%{transform:translateY(-1px) scale(1.35)}}
+ @keyframes pn-heartbeat{0%{transform:scale(.4)}55%{transform:translateY(0) scale(1.23)}}
  @keyframes pn-rays{to{transform:rotate(360deg)}}
 }
 #pn-reply .wish-paper{padding:14px 15px 12px;text-align:center;background:linear-gradient(155deg,#fff6ea,#f8e6dc 85%);border:1px solid #d2af92;border-radius:14px;box-shadow:inset 0 0 0 4px #fffbf1,0 3px 9px #7c43270c}

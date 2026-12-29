@@ -91,6 +91,40 @@ html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
 @media(max-height:620px){#pn-reply .pages{padding-block:10px}#pn-reply footer{padding-block:9px}#pn-reply .field,#pn-reply fieldset{margin-top:10px}}
 #pn-reply.tight header,#pn-reply.tight .meter{display:none}
 #pn-reply.tight footer{padding-block:7px}
+#pn-reply .row.times span{display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;gap:3px 5px;min-height:67px}
+#pn-reply .times strong{font-weight:500}
+#pn-reply .times time{grid-column:1/-1;font:500 15px/1.3 var(--body);font-variant-numeric:tabular-nums;white-space:nowrap;color:#775338}
+#pn-reply .times input:checked+span time{color:#ffecd0}
+#pn-reply .times .two{font-size:14px}
+#pn-reply .wish-paper{padding:14px 15px 12px;text-align:center;background:linear-gradient(155deg,#fff6ea,#f8e6dc 85%);border:1px solid #d2af92;border-radius:14px;box-shadow:inset 0 0 0 4px #fffbf1,0 3px 9px #7c43270c}
+#pn-reply .wish-paper svg{display:block;width:136px;height:27px;margin:0 auto 6px;fill:none;stroke:var(--wine);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+#pn-reply .wish-paper h2{color:var(--wine);font-size:clamp(17px,4.8vw,21px);font-weight:600;line-height:1.5;text-wrap:balance}
+#pn-reply .wish-paper p{margin:3px 0 12px;font-size:14px;color:#775544;text-wrap:balance}
+#pn-reply .wish-paper textarea{margin:0;padding:7px 13px 11px;line-height:32px;min-height:115px;border:1px solid #d9bd9d;border-radius:9px;background:repeating-linear-gradient(to bottom,transparent 0 31px,#eedfcd 31px 32px) 0 5px / 100% 32px,#fffef9;box-shadow:0 2px 4px #63472f08}
+#pn-reply .wish-paper textarea:focus{outline-color:var(--wine)}
+#pn-reply .wish-paper textarea::placeholder{color:#977865}
+#pn-reply .wish-paper small{display:block;margin:7px 0 0;font-size:12px}
+#pn-reply .review-title{margin:18px 0 7px;font-size:17px;font-weight:600;color:var(--umber)}
+#pn-reply .summary{margin:0;border:1px solid #e4d5bf;background:#fffcf6;padding:12px 14px}
+#pn-reply .summary strong{font-size:16px;margin-bottom:8px;padding-bottom:7px}
+#pn-reply .summary div{margin-top:4px}
+#pn-reply .thanks .edit-note{margin:18px auto 0;padding:12px 4px 0;border-top:1px solid #e7d5bc;color:var(--soft);font-size:14px;text-wrap:balance}
+#pn-reply .thanks .date{margin:16px 0 0}
+@media(max-width:380px){
+ #pn-reply .times time,#pn-reply .times .two{font-size:13px}
+ #pn-reply .row.times span{gap:4px 3px}
+ #pn-reply .wish-paper{padding:12px}
+ #pn-reply .wish-paper p{font-size:13px}
+}
+@media(max-width:350px){
+ #pn-reply .row.times span{display:flex;flex-direction:column}
+ #pn-reply .row.times span:before{display:none}
+ #pn-reply .times .two{font-size:12px;letter-spacing:-.3px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #pn-reply .wish-paper path{stroke-dasharray:1;animation:pn-wish-ink 1.1s ease-in-out both}
+ @keyframes pn-wish-ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
 `;
 document.head.append(css);
 area.innerHTML = '<button type="button" class="action solid" aria-haspopup="dialog">ตอบรับคำเชิญ <span lang="en">RSVP</span></button><p>กรุณาตอบภายใน 1 กุมภาพันธ์ 2570</p>';
@@ -140,25 +174,32 @@ modal.innerHTML=`
    </div></fieldset>
    <div class="joining">
    <fieldset><legend data-en="When will you join us?">สะดวกมาช่วงไหน</legend>
-   <div class="row">
-   <label><input type="radio" name="slot" value="เช้า"><span data-en="Morning">พิธีเช้า</span></label>
-   <label><input type="radio" name="slot" value="กลางวัน"><span data-en="Lunch">กลางวัน</span></label>
-   <label><input type="radio" name="slot" value="ทั้งสองช่วง"><span data-en="Both">ทั้งสองช่วง</span></label>
+   <div class="row times">
+   <label><input type="radio" name="slot" value="เช้า"><span><strong data-en="Morning">พิธีเช้า</strong><time></time></span></label>
+   <label><input type="radio" name="slot" value="กลางวัน"><span><strong data-en="Lunch">กลางวัน</strong><time></time></span></label>
+   <label><input type="radio" name="slot" value="ทั้งสองช่วง"><span><strong data-en="Both">ทั้งสองช่วง</strong><time class="two"></time></span></label>
    </div></fieldset>
    <button class="foodToggle" aria-expanded="false" type="button" aria-controls="pn-food"><span data-en="Allergies or dietary needs (optional)">อาหารที่แพ้หรือทานไม่ได้ (ถ้ามี)</span><b aria-hidden="true">+</b></button>
    <div class="foodBox" hidden><textarea id="pn-food" aria-label="อาหารที่แพ้หรือทานไม่ได้" name="food" rows="2" maxlength="300" placeholder="เช่น แพ้ถั่ว 1 คน" data-hint="e.g. One guest has a nut allergy"></textarea></div>
    </div>
   </div>
   <div hidden>
-    <h2 tabindex="-1" data-en="Check your reply">ตรวจคำตอบก่อนส่ง</h2>
+    <div class="wish-paper">
+      <svg viewBox="0 0 160 32" aria-hidden="true"><path pathLength="1" d="M2 20C18 18 40 14 54 17S73 26 81 22C99 14 94 1 86 5C82 7 80 10 79 14C77 4 67 2 66 10C65 17 77 24 84 27C79 22 105 13 122 16S144 20 158 17"/></svg>
+      <h2 id="pn-wish-title" tabindex="-1" data-en="Will you write us a little wish?">เขียนคำอวยพรให้เราหน่อยนะ</h2>
+      <p data-en="We’d love to keep your words and read them together.">ปิ่นกับนินจาอยากเก็บไว้อ่านด้วยกัน</p>
+      <textarea name="wish" aria-labelledby="pn-wish-title" aria-describedby="pn-wish-optional" maxlength="800" rows="3" placeholder="ถึงปิ่นกับนินจา…" data-hint="Dear Pin &amp; Ninja…"></textarea>
+      <small id="pn-wish-optional" data-en="Optional">ไม่บังคับ</small>
+    </div>
+    <h3 class="review-title" data-en="Check your reply">ตรวจคำตอบก่อนส่ง</h3>
     <div class="summary"></div>
-    <label><span data-en="A note for Pin &amp; Ninja">ฝากข้อความถึงปิ่นกับนินจา</span><small data-en="Optional">ไม่บังคับ</small><textarea name="wish" maxlength="800" rows="3" placeholder="เขียนคำอวยพรได้ตรงนี้เลย ♡" data-hint="A little wish for us ♡"></textarea></label>
     <p class="note" data-en="We’ll only use your details to plan the wedding and contact you about the day.">เราใช้ข้อมูลนี้เพื่อจัดงานและติดต่อเรื่องงานแต่งเท่านั้น</p>
   </div>
   <div hidden class="thanks">
     <svg viewBox="0 0 80 70" aria-hidden="true"><path d="M41 60C28 50 2 33 10 16S38 9 40 24C46 5 67 3 71 18S58 48 34 64"/></svg>
     <h2 tabindex="-1"></h2><p></p>
     <div class="date">With love, Pin &amp; Ninja</div>
+    <p class="edit-note" data-en="Need to change your reply? Please message Pin or Ninja directly.">ถ้าอยากแก้คำตอบ ทักปิ่นหรือนินจาได้เลยครับ/ค่ะ</p>
   </div>
  </div>
  <footer hidden><p class="notice" hidden role="alert"></p><div class="controls"><button type="button" class="back" data-en="Back">ย้อนกลับ</button><button type="submit" class="send">ถัดไป</button></div></footer>
@@ -204,6 +245,16 @@ function showFood(visible){
 }
 $('.foodToggle').onclick=()=>showFood($('.foodBox').hidden);
 const translate={'นินจา':'Ninja','ปิ่น':'Pin','ทั้งคู่':'Both','เช้า':'Morning','กลางวัน':'Lunch','ทั้งสองช่วง':'Morning & lunch'};
+// Use the start times printed on the invitation. Keep the saved slot keys unchanged.
+const eventTime=(icon,fallback)=>{
+  const value=document.querySelector('.schedule-list img[src$="/'+icon+'.webp"]')?.closest('li')?.querySelector('time')?.textContent.trim();
+  return /^\d{2}:\d{2}$/.test(value)?value:fallback;
+};
+const morning=eventTime('procession','08:00'), lunch=eventTime('lunch','12:00');
+const slotTimes={'เช้า':morning,'กลางวัน':lunch,'ทั้งสองช่วง':morning+' + '+lunch};
+modal.querySelectorAll('.times label').forEach(label=>{
+  label.querySelector('time').textContent=slotTimes[label.querySelector('input').value];
+});
 const slotName=v=>t({'เช้า':'พิธีเช้า','กลางวัน':'เลี้ยงกลางวัน','ทั้งสองช่วง':'ทั้งสองช่วง'}[v],translate[v]);
 function summary(p){
   const box=$('.summary');
@@ -217,6 +268,7 @@ function summary(p){
     key.textContent=label;val.textContent=value;
     row.append(key,val);box.append(row);
   };
+  if(p.yes)line(t('เวลาเริ่ม','Start time'),slotTimes[p.slot]+t(' น.',''));
   line(t('ชื่อเล่น','Nickname'),p.name);
   line(t('แขกของ','Guest of'),t(p.side,translate[p.side]));
   line(t('เบอร์โทร','Mobile'),p.phone);
@@ -236,8 +288,10 @@ function page(index){
   send.textContent=['',t('ตรวจคำตอบ','Review'),endpoint?t('ยืนยันคำตอบ','Confirm RSVP'):t('ตัวอย่างเท่านั้น','Preview only'),t('กลับไปที่การ์ด','Back to invitation')][index];
   if(index===2)summary(data());
   if(index===3){
-    $('.thanks h2').textContent=t('ขอบคุณนะ '+receipt.name,'Thank you, '+receipt.name);
-    $('.thanks p').textContent=receipt.yes?t('บันทึกแล้ว · '+slotName(receipt.slot)+' รวม '+receipt.count+' คน\nแล้วเจอกันวันที่ 28 มีนาคมนะคะ','RSVP saved · '+slotName(receipt.slot)+' × '+receipt.count+'\nSee you on 28 March!'):t('ได้รับคำตอบแล้ว ขอบคุณที่ส่งความยินดีมาให้เราค่ะ','Reply saved. Thank you for thinking of us!');
+    $('.thanks h2').textContent=t('ขอบคุณนะครับ/ค่ะ','Thank you, '+receipt.name);
+    $('.thanks p').textContent=receipt.yes
+      ?t('คุณ'+receipt.name+' · '+receipt.count+' คน\n'+slotName(receipt.slot)+' '+slotTimes[receipt.slot]+' น.\nแล้วเจอกันวันที่ 28 มีนาคมนะครับ/ค่ะ','RSVP saved · '+slotName(receipt.slot)+' × '+receipt.count+'\n'+slotTimes[receipt.slot]+'\nSee you on 28 March!')
+      :t('ได้รับคำตอบแล้ว ขอบคุณที่ส่งความยินดีมาให้เราครับ/ค่ะ','Reply saved. Thank you for thinking of us!');
   }
   pages.scrollTop=0;
   error('');
@@ -293,7 +347,7 @@ function data(){
  food:yes?fields.food.value.trim():'',wish:fields.wish.value.trim(),website:fields.website.value};
 }
 function check(p){
- if(!p.name)return error(t('ใส่ชื่อเล่นของคุณก่อนนะคะ','Please enter your nickname.'),fields.guest);
+ if(!p.name)return error(t('กรุณาใส่ชื่อเล่น','Please enter your nickname.'),fields.guest);
  if(p.yes&&!/^\+?\d{8,15}$/.test(p.phone))return error(t('กรุณาตรวจเบอร์โทรศัพท์อีกครั้ง','Please check your phone number.'),fields.phone);
  const i=p.guests.indexOf('');
  if(i>=0)return error(t('ใส่ชื่อเล่นผู้ติดตามคนที่ '+(i+1),'Please enter guest '+(i+1)+'’s nickname.'),fields['extra'+(i+1)]);

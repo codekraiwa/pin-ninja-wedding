@@ -204,6 +204,23 @@ html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
  #pn-reply .wish-paper path{stroke-dasharray:1;animation:pn-wish-ink 1.1s ease-in-out both}
  @keyframes pn-wish-ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 }
+#pn-reply .thanks{padding-block:4px}
+#pn-reply .thanks svg{width:53px}
+#pn-reply .reply-actions{display:grid;gap:9px;margin-top:18px}
+#pn-reply .reply-actions button,#pn-reply .loading-reply button,#pn-reply .reload-reply{border-radius:12px;border:1px solid #b08d6a;padding:9px 12px;font-weight:500;min-height:46px}
+#pn-reply .reply-actions .modify,#pn-reply .retry-read,#pn-reply .reload-reply{color:#fffaf0;background:var(--wine);border-color:var(--wine);width:100%}
+#pn-reply .reply-actions .forget,#pn-reply .cancel-remove{border:0;color:var(--soft);font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#pn-reply .reply-actions .edit-note{padding:2px 0 0;margin:0;border:0}
+#pn-reply .forget-confirm{font-size:14px}
+#pn-reply .forget-confirm button{margin:10px 4px 0}
+#pn-reply .copy-info{font-size:14px;color:#466743}
+#pn-reply .copy-info:empty{display:none}
+#pn-reply .loading-reply{text-align:center;padding-block:22px}
+#pn-reply .loading-reply p{margin:12px 0}
+#pn-reply .loading-reply button{width:100%;margin-top:10px}
+#pn-reply .change-choice{color:var(--wine);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+#pn-reply .reload-reply{margin:0 0 10px}
+#pn-reply .note.saved-before{font-size:14px}
 `;
 document.head.append(css);
 area.innerHTML = '<button type="button" class="action solid" aria-haspopup="dialog">ตอบรับคำเชิญ <span lang="en">RSVP</span></button><p>กรุณาตอบภายใน 1 กุมภาพันธ์ 2570</p>';
@@ -237,6 +254,7 @@ modal.innerHTML=`
   </div>
   <div hidden>
    <h2 tabindex="-1" data-en="Your details">ข้อมูลของคุณ</h2>
+   <button type="button" class="change-choice" hidden></button>
    <input hidden tabindex="-1" name="website" autocomplete="off">
    <label class="field"><span data-en="Nickname">ชื่อเล่น</span><input name="guest" maxlength="100" autocomplete="nickname" placeholder="ชื่อที่ปิ่นหรือนินจาใช้เรียกคุณ" data-hint="What do Ninja and Pin call you?" enterkeyhint="next" required></label>
    <label class="phone field"><span data-en="Mobile number">เบอร์โทรศัพท์</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="เช่น 081-234-5678" data-hint="e.g. 081-234-5678" maxlength="22" enterkeyhint="done" required></label>
@@ -379,17 +397,35 @@ modal.innerHTML=`
     <svg viewBox="0 0 80 70" aria-hidden="true"><path d="M41 60C28 50 2 33 10 16S38 9 40 24C46 5 67 3 71 18S58 48 34 64"/></svg>
     <h2 tabindex="-1"></h2><p></p>
     <div class="date">With love, Pin &amp; Ninja</div>
-    <p class="edit-note" data-en="Need to change your reply? Please message Pin or Ninja directly.">ถ้าอยากแก้คำตอบ ทักปิ่นหรือนินจาได้เลยครับ/ค่ะ</p>
+    <div class="reply-actions">
+      <button class="modify" type="button" data-en="Edit my RSVP">แก้ไขคำตอบ</button>
+      <button class="copy-reply" type="button" data-en="Copy private edit link">คัดลอกลิงก์แก้ไข</button>
+      <input class="link-text" readonly hidden aria-label="ลิงก์แก้ไขส่วนตัว" autocomplete="off">
+      <div class="copy-info" role="status"></div>
+      <p class="edit-note" data-en="Keep this link private. Anyone with it can view and change your RSVP.">เก็บลิงก์ไว้ใช้กับเครื่องอื่น ใครที่มีลิงก์นี้จะดูและแก้คำตอบของคุณได้</p>
+      <button class="forget" type="button" data-en="Forget this device">ลืมคำตอบบนเครื่องนี้</button>
+      <div hidden class="forget-confirm">
+        <p data-en="Your reply stays saved. Copy the link first to edit it later.">คำตอบยังอยู่ในระบบ อย่าลืมคัดลอกลิงก์ไว้ก่อนนะ</p>
+        <button class="remove" type="button" data-en="Forget device">ยืนยันลืมเครื่องนี้</button>
+        <button class="cancel-remove" type="button" data-en="Cancel">ยกเลิก</button>
+      </div>
+    </div>
+  </div>
+  <div class="loading-reply" hidden>
+    <h2 tabindex="-1" role="status"></h2>
+    <p></p>
+    <button type="button" hidden class="retry-read" data-en="Try again">ลองอีกครั้ง</button>
+    <button type="button" hidden class="exit-read" data-en="Back to invitation">กลับไปที่การ์ด</button>
   </div>
  </div>
- <footer hidden><p class="notice" hidden role="alert"></p><div class="controls"><button type="button" class="back" data-en="Back">ย้อนกลับ</button><button type="submit" class="send">ถัดไป</button></div></footer>
+ <footer hidden><p class="notice" hidden role="alert"></p><button type="button" hidden class="reload-reply" data-en="Load latest reply">โหลดคำตอบล่าสุด</button><div class="controls"><button type="button" class="back" data-en="Back">ย้อนกลับ</button><button type="submit" class="send">ถัดไป</button></div></footer>
 </form>`;
 document.body.append(modal);
 
 const $=s=>modal.querySelector(s), f=$('form'), fields=f.elements;
 const pages=$('.pages'), send=$('.send'), back=$('.back'), close=$('.x'), notice=$('.notice');
 const open=area.querySelector('button');
-let step=0,count=1,pending=false,attempt='',requestId='',yes=false,en=false,receipt;
+let step=0,count=1,pending=false,yes=false,en=false,receipt;
 const t=(th,english)=>en?english:th;
 const joining=()=>yes;
 const error=(msg,field)=>{
@@ -503,6 +539,7 @@ function page(index){
       ?t('คุณ'+receipt.name+' · '+receipt.count+' คน\n'+slotName(receipt.slot)+'\n'+slotTimes[receipt.slot]+' น.\nแล้วเจอกันวันที่ 28 มีนาคมนะครับ/ค่ะ','RSVP saved · '+slotName(receipt.slot)+' × '+receipt.count+'\n'+slotTimes[receipt.slot]+'\nSee you on 28 March!')
       :t('ได้รับคำตอบแล้ว ขอบคุณที่ส่งความยินดีมาให้เราครับ/ค่ะ','Reply saved. Thank you for thinking of us!');
   }
+  renderTools();
   pages.scrollTop=0;
   error('');
   pages.children[index].querySelector('h2').focus({preventScroll:true});
@@ -524,6 +561,7 @@ lang.onclick=()=>{
     el.placeholder=t(el.dataset.th,el.dataset.hint);
   });
   quantity();
+  if(step===4){if(access)loadReply();else modal.close();return;}
   page(step);
 };
 modal.querySelectorAll('[data-answer]').forEach(btn=>btn.onclick=()=>{
@@ -566,48 +604,177 @@ function check(p){
  if(p.yes&&!p.slot)return error(t('เลือกช่วงที่สะดวกมาร่วมงาน','Please choose when you’ll join us.'),fields.slot[0]);
  return true;
 }
-open.onclick=()=>{modal.showModal();fitKeyboard();page(step);};
+const deviceKey='pn.rsvp.20270328.v2';
+const pattern=/^[a-f0-9]{32}\.[a-f0-9]{64}$/;
+const randomHex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),v=>v.toString(16).padStart(2,'0')).join('');
+const getDevice=()=>{try{return localStorage.getItem(deviceKey)||'';}catch{return '';}};
+const remember=value=>{try{if(value)localStorage.setItem(deviceKey,value);else localStorage.removeItem(deviceKey);return getDevice()===value;}catch{return false;}};
+const fromURL=location.hash.startsWith('#edit=')?location.hash.slice(6):'';
+if(fromURL)history.replaceState(null,'',location.pathname+location.search+'#rsvp');
+let access=preview?'':fromURL||getDevice(),revision='',storedOK=true,changed=false;
+const invite=location.origin+location.pathname.replace(/index\.html$/,'')+'?v=edit1';
+const originalButton=open.innerHTML;
+const savedLabel=()=>{
+  if(access&&!preview)open.textContent=t('ดูหรือแก้ไขคำตอบ','View or edit RSVP');
+  else open.innerHTML=originalButton;
+};
+const linkBox=$('.link-text'),copyInfo=$('.copy-info'),changeChoice=$('.change-choice'),reloadReply=$('.reload-reply');
+function clearCopied(){
+  linkBox.hidden=true;linkBox.value='';copyInfo.textContent='';
+  $('.forget-confirm').hidden=true;
+  $('.forget').hidden=!storedOK;
+}
+function renderTools(){
+  reloadReply.hidden=true;
+  if(step===3){
+    clearCopied();
+    if(!storedOK)copyInfo.textContent=t('เครื่องนี้จำคำตอบไม่ได้ กรุณาคัดลอกลิงก์ไว้','Save the link. This browser cannot remember your reply.');
+    if(changed)$('.thanks h2').textContent=t('แก้ไขคำตอบแล้วครับ/ค่ะ','Your reply has been updated');
+  }
+  if(step===2&&revision)send.textContent=t('บันทึกการแก้ไข','Save changes');
+  changeChoice.hidden=!revision;
+  changeChoice.textContent=yes?t('เปลี่ยนเป็นมาไม่ได้','Change to not attending'):t('เปลี่ยนเป็นมาร่วมงาน','Change to attending');
+  savedLabel();
+}
+async function api(op,p={}){
+  const [id,key]=access.split('.');
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),35000);
+  try{
+    const result=await fetch(endpoint,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',
+      headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({...p,op,id,key,version:revision}),signal:controller.signal});
+    if(!result.ok)throw Error('network');
+    const r=await result.json();
+    if((r.status==='saved'||r.status==='loaded')&&(r.id!==id||!r.version))throw Error('unconfirmed');
+    return r;
+  }finally{clearTimeout(timer);}
+}
+function populate(p){
+  f.reset();
+  yes=p.yes;
+  fields.guest.value=p.name;
+  fields.phone.value=p.phone||'';
+  fields.side.value=p.side;
+  fields.slot.value=p.slot||'';
+  fields.food.value=p.food||'';
+  fields.wish.value=p.wish||'';
+  quantity(yes?p.count:1);
+  companions.forEach((el,i)=>{el.value=p.guests[i]||'';});
+  $('.foodToggle').setAttribute('aria-expanded',String(!!p.food));
+  $('.foodToggle b').textContent=p.food?'−':'+';
+  $('.foodBox').hidden=!p.food;
+}
+function readState(title,msg,retry=false){
+  step=4;
+  [...pages.children].forEach((node,i)=>node.hidden=i!==4);
+  $('.meter').hidden=$('footer').hidden=true;
+  modal.classList.remove('details');
+  $('.loading-reply h2').textContent=title;
+  $('.loading-reply p').textContent=msg;
+  $('.retry-read').hidden=!retry;
+  $('.exit-read').hidden=!msg;
+  pages.scrollTop=0;
+  $('.loading-reply h2').focus({preventScroll:true});
+}
+async function loadReply(){
+  if(pending||!endpoint)return;
+  pending=true;lang.disabled=true;
+  readState(t('กำลังเปิดคำตอบ…','Opening your RSVP…'),'');
+  try{
+    const r=pattern.test(access)?await api('load'):{status:'denied'};
+    if(r.status==='denied'){
+      if(getDevice()===access)remember('');
+      access=getDevice();revision='';receipt=null;savedLabel();
+      readState(t('เปิดคำตอบไม่ได้','Link unavailable'),t('กรุณาใช้ลิงก์ล่าสุด หรือติดต่อปิ่นหรือนินจาเพื่อขอลิงก์ใหม่','Please use your latest link or contact Pin or Ninja for a replacement.'));
+      return;
+    }
+    if(r.status!=='loaded'||!r.data)throw Error('load');
+    revision=r.version;storedOK=remember(access);changed=false;
+    receipt=r.data;
+    populate(receipt);
+    page(3);
+  }catch{
+    readState(t('ยังเปิดคำตอบไม่ได้','Could not load your RSVP'),t('ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง','Check your connection and try again.'),true);
+  }finally{lang.disabled=false;pending=false;}
+}
+$('.retry-read').onclick=loadReply;
+$('.exit-read').onclick=()=>modal.close();
+reloadReply.onclick=loadReply;
+$('.modify').onclick=()=>{populate(receipt);page(1);};
+changeChoice.onclick=()=>{yes=!yes;page(1);};
+$('.copy-reply').onclick=async()=>{
+  const value=invite+'#edit='+access;
+  try{
+    await navigator.clipboard.writeText(value);
+    copyInfo.textContent=t('คัดลอกลิงก์แล้ว','Link copied');
+  }catch{
+    linkBox.hidden=false;linkBox.value=value;linkBox.focus();linkBox.select();
+    copyInfo.textContent=t('เลือกข้อความแล้วกดคัดลอก','Select the link and copy it');
+  }
+};
+$('.forget').onclick=()=>{$('.forget-confirm').hidden=false;$('.forget').hidden=true;$('.remove').focus();};
+$('.cancel-remove').onclick=clearCopied;
+$('.remove').onclick=()=>{
+  if(getDevice()===access&&!remember('')){copyInfo.textContent=t('กรุณาล้างข้อมูลเว็บไซต์ในเบราว์เซอร์','Clear site data in your browser.');return;}
+  access='';revision='';receipt=null;changed=false;yes=false;
+  clearCopied();f.reset();quantity(1);showFood(false);$('.summary').replaceChildren();
+  $('.thanks p').textContent='';$('.thanks h2').textContent='';
+  modal.close();step=0;savedLabel();
+};
+open.onclick=()=>{
+  modal.showModal();fitKeyboard();
+  if(access&&(step===3||step===4||step===0&&!revision))loadReply();
+  else page(step===4?0:step);
+};
 close.onclick=()=>modal.close();
 modal.addEventListener('cancel',e=>{if(pending)e.preventDefault();});
 back.onclick=()=>page(step-1);
 f.oninput=()=>error('');
 f.onsubmit=async e=>{
- e.preventDefault();
- if(pending||step===0)return;
- if(step===3){modal.close();return;}
- const p=data();
- if(step===1){if(check(p))page(2);return;}
- if(!endpoint)return;
- if(!check(p))return page(1);
- const serialized=JSON.stringify(p);
- if(attempt!==serialized){
-    requestId=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
-    attempt=serialized;
- }
- pending=true;
- lang.disabled=send.disabled=back.disabled=close.disabled=fields.wish.disabled=true;
- send.textContent=t('กำลังบันทึก…','Saving…');
- error('');
- const controller=new AbortController();
- const timer=setTimeout(()=>controller.abort(),30000);
- try{
-   const res=await fetch(endpoint,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
-    headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({...p,id:requestId}),signal:controller.signal});
-   const r=await res.json();
-   if(!res.ok||r.status!=='saved'||r.id!==requestId)throw Error('no confirmation');
-   receipt={yes:p.yes,slot:p.slot,count:p.count,name:p.name};
-   f.reset();quantity(1);showFood(false);attempt=requestId='';
-   $('.summary').replaceChildren();
-   open.textContent=t('บันทึกคำตอบแล้ว ♡','RSVP saved ♡');
-   page(3);
- }catch(err){
-   error(t('ยังยืนยันการบันทึกไม่ได้ ลองส่งอีกครั้งได้เลย ข้อมูลยังอยู่ครบค่ะ','Could not confirm your reply. Your details are still here. Please retry.'));
-   send.textContent=t('ลองส่งอีกครั้ง','Try again');
- }finally{
-   clearTimeout(timer);pending=false;
-   lang.disabled=send.disabled=back.disabled=close.disabled=fields.wish.disabled=false;
- }
+  e.preventDefault();
+  if(pending||step===0||step===4)return;
+  if(step===3){modal.close();return;}
+  const p=data();
+  if(step===1){if(check(p))page(2);return;}
+  if(!endpoint)return;
+  if(!check(p))return page(1);
+  if(!access)access=randomHex(16)+'.'+randomHex(32);
+  const editing=!!revision;
+  if(!editing)storedOK=remember(access);
+  pending=true;
+  lang.disabled=send.disabled=back.disabled=close.disabled=fields.wish.disabled=true;
+  send.textContent=t('กำลังบันทึก…','Saving…');
+  error('');
+  try{
+    const r=await api(editing?'edit':'create',p);
+    if(r.status==='duplicate'){
+      if(!editing){if(getDevice()===access)remember('');access='';savedLabel();}
+      error(t('บันทึกเบอร์นี้ซ้ำไม่ได้ ใช้ลิงก์แก้ไขเดิม หรือติดต่อปิ่นหรือนินจา','Cannot use this number twice. Use your private link or contact Pin or Ninja.'));
+      return;
+    }
+    if(r.status==='conflict'||r.status==='denied'){
+      error(t('มีการแก้ไขจากอีกเครื่อง หรือลิงก์นี้ใช้ไม่ได้แล้ว กรุณาโหลดคำตอบล่าสุด','Your reply changed elsewhere or the link was replaced. Reload to continue.'));
+      reloadReply.hidden=false;
+      return;
+    }
+    if(r.status!=='saved')throw Error('save');
+    revision=r.version;storedOK=remember(access);changed=editing;
+    receipt=p;
+    f.reset();quantity(1);showFood(false);
+    $('.summary').replaceChildren();
+    page(3);
+  }catch{
+    error(t('ยังยืนยันการบันทึกไม่ได้ ลองส่งอีกครั้งได้เลย ข้อมูลยังอยู่ครบค่ะ','Could not confirm your reply. Your details are still here. Please retry.'));
+  }finally{
+    unlockForm();
+    if(step===2)send.textContent=editing?t('บันทึกการแก้ไข','Save changes'):t('ยืนยันคำตอบ','Confirm RSVP');
+    if(!reloadReply.hidden)send.disabled=true;
+  }
 };
+function unlockForm(){
+  pending=false;
+  lang.disabled=send.disabled=back.disabled=close.disabled=fields.wish.disabled=false;
+}
 quantity();
-if(preview)open.click();
+savedLabel();
+if(preview||fromURL)open.click();
 })();

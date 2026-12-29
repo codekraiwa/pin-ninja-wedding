@@ -95,7 +95,7 @@ html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
 #pn-reply .times strong{font-weight:500}
 #pn-reply .times time{grid-column:1/-1;font:500 15px/1.3 var(--body);font-variant-numeric:tabular-nums;white-space:nowrap;color:#775338}
 #pn-reply .times input:checked+span time{color:#ffecd0}
-#pn-reply .times .two{font-size:14px}
+#pn-reply .times time{font-size:clamp(13px,3.55vw,15px)}
 #pn-reply .wish-paper{padding:14px 15px 12px;text-align:center;background:linear-gradient(155deg,#fff6ea,#f8e6dc 85%);border:1px solid #d2af92;border-radius:14px;box-shadow:inset 0 0 0 4px #fffbf1,0 3px 9px #7c43270c}
 #pn-reply .wish-paper svg{display:block;width:136px;height:27px;margin:0 auto 6px;fill:none;stroke:var(--wine);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
 #pn-reply .wish-paper h2{color:var(--wine);font-size:clamp(17px,4.8vw,21px);font-weight:600;line-height:1.5;text-wrap:balance}
@@ -111,7 +111,7 @@ html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
 #pn-reply .thanks .edit-note{margin:18px auto 0;padding:12px 4px 0;border-top:1px solid #e7d5bc;color:var(--soft);font-size:14px;text-wrap:balance}
 #pn-reply .thanks .date{margin:16px 0 0}
 @media(max-width:380px){
- #pn-reply .times time,#pn-reply .times .two{font-size:13px}
+ #pn-reply .times time{font-size:13px}
  #pn-reply .row.times span{gap:4px 3px}
  #pn-reply .wish-paper{padding:12px}
  #pn-reply .wish-paper p{font-size:13px}
@@ -119,7 +119,7 @@ html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
 @media(max-width:350px){
  #pn-reply .row.times span{display:flex;flex-direction:column}
  #pn-reply .row.times span:before{display:none}
- #pn-reply .times .two{font-size:12px;letter-spacing:-.3px}
+ #pn-reply .times time{font-size:12px;letter-spacing:-.2px}
 }
 @media(prefers-reduced-motion:no-preference){
  #pn-reply .wish-paper path{stroke-dasharray:1;animation:pn-wish-ink 1.1s ease-in-out both}
@@ -177,7 +177,7 @@ modal.innerHTML=`
    <div class="row times">
    <label><input type="radio" name="slot" value="เช้า"><span><strong data-en="Morning">พิธีเช้า</strong><time></time></span></label>
    <label><input type="radio" name="slot" value="กลางวัน"><span><strong data-en="Lunch">กลางวัน</strong><time></time></span></label>
-   <label><input type="radio" name="slot" value="ทั้งสองช่วง"><span><strong data-en="Both">ทั้งสองช่วง</strong><time class="two"></time></span></label>
+   <label><input type="radio" name="slot" value="ทั้งสองช่วง"><span><strong data-en="Both">ทั้งสองช่วง</strong><time></time></span></label>
    </div></fieldset>
    <button class="foodToggle" aria-expanded="false" type="button" aria-controls="pn-food"><span data-en="Allergies or dietary needs (optional)">อาหารที่แพ้หรือทานไม่ได้ (ถ้ามี)</span><b aria-hidden="true">+</b></button>
    <div class="foodBox" hidden><textarea id="pn-food" aria-label="อาหารที่แพ้หรือทานไม่ได้" name="food" rows="2" maxlength="300" placeholder="เช่น แพ้ถั่ว 1 คน" data-hint="e.g. One guest has a nut allergy"></textarea></div>
@@ -245,13 +245,16 @@ function showFood(visible){
 }
 $('.foodToggle').onclick=()=>showFood($('.foodBox').hidden);
 const translate={'นินจา':'Ninja','ปิ่น':'Pin','ทั้งคู่':'Both','เช้า':'Morning','กลางวัน':'Lunch','ทั้งสองช่วง':'Morning & lunch'};
-// Use the start times printed on the invitation. Keep the saved slot keys unchanged.
+// Read the programme from the invitation. Keep the saved slot keys unchanged.
 const eventTime=(icon,fallback)=>{
   const value=document.querySelector('.schedule-list img[src$="/'+icon+'.webp"]')?.closest('li')?.querySelector('time')?.textContent.trim();
   return /^\d{2}:\d{2}$/.test(value)?value:fallback;
 };
-const morning=eventTime('procession','08:00'), lunch=eventTime('lunch','12:00');
-const slotTimes={'เช้า':morning,'กลางวัน':lunch,'ทั้งสองช่วง':morning+' + '+lunch};
+const morning=eventTime('procession','08:00'), lunch=eventTime('lunch','11:30');
+const morningEnd=lunch;
+const finish=eventTime('farewell','14:00');
+const range=(from,to)=>from+'–'+to;
+const slotTimes={'เช้า':range(morning,morningEnd),'กลางวัน':range(lunch,finish),'ทั้งสองช่วง':range(morning,finish)};
 modal.querySelectorAll('.times label').forEach(label=>{
   label.querySelector('time').textContent=slotTimes[label.querySelector('input').value];
 });
@@ -268,7 +271,7 @@ function summary(p){
     key.textContent=label;val.textContent=value;
     row.append(key,val);box.append(row);
   };
-  if(p.yes)line(t('เวลาเริ่ม','Start time'),slotTimes[p.slot]+t(' น.',''));
+  if(p.yes)line(t('เวลา','Time'),slotTimes[p.slot]+t(' น.',''));
   line(t('ชื่อเล่น','Nickname'),p.name);
   line(t('แขกของ','Guest of'),t(p.side,translate[p.side]));
   line(t('เบอร์โทร','Mobile'),p.phone);

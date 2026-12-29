@@ -159,7 +159,7 @@ modal.innerHTML=`
   <div hidden>
    <h2 tabindex="-1" data-en="Your details">ข้อมูลของคุณ</h2>
    <input hidden tabindex="-1" name="website" autocomplete="off">
-   <label class="field"><span data-en="Nickname">ชื่อเล่น</span><input name="guest" maxlength="100" autocomplete="nickname" placeholder="ชื่อที่นินจา/ปิ่น เรียก" data-hint="What do Ninja and Pin call you?" enterkeyhint="next" required></label>
+   <label class="field"><span data-en="Nickname">ชื่อเล่น</span><input name="guest" maxlength="100" autocomplete="nickname" placeholder="ชื่อที่ปิ่นหรือนินจาใช้เรียกคุณ" data-hint="What do Ninja and Pin call you?" enterkeyhint="next" required></label>
    <label class="phone field"><span data-en="Mobile number">เบอร์โทรศัพท์</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" enterkeyhint="done" required></label>
    <div class="party">
    <fieldset><legend data-en="Number of guests, including you">จำนวนคนที่มา (รวมคุณด้วย)</legend>

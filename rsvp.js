@@ -123,7 +123,7 @@ html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
 #pn-reply .sky i{position:absolute;left:0;top:39px;width:8px;height:8px;transform:translate(-50%,-50%);background:#fffaf0;border:1.5px solid #b48d60;border-radius:50%}
 #pn-reply .sky i:nth-of-type(2){left:50%;top:10px}
 #pn-reply .sky i:last-of-type{left:100%}
-@property --travel{syntax:"<number>";inherits:false;initial-value:0}
+@property --pn-travel{syntax:"<number>";inherits:false;initial-value:0}
 #pn-reply .sun{--pn-travel:0;position:absolute;width:38px;height:38px;top:calc(10px + 29px * var(--pn-travel) * var(--pn-travel));left:calc(50% + 50% * var(--pn-travel));transform:translate(-50%,-50%);filter:drop-shadow(0 0 4px #f4ba5499)}
 #pn-reply .times label:first-child:has(:checked)~.sky .sun{--pn-travel:-.58}
 #pn-reply .times label:nth-child(2):has(:checked)~.sky .sun{--pn-travel:.58}

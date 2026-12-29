@@ -48,7 +48,6 @@ html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
 #pn-reply .row label{position:relative;flex:1;min-width:0;margin:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
 #pn-reply .row input{position:absolute;inset:0;appearance:none;-webkit-appearance:none;opacity:0;width:100%;height:100%;padding:0;margin:0;border:0;min-height:0;cursor:pointer;touch-action:manipulation;z-index:1}
 #pn-reply .row span{display:flex;justify-content:center;align-items:center;gap:7px;min-height:50px;height:100%;padding:7px 3px;border-radius:13px;background:#f8eddb;color:#593d29;border:1px solid #c9ac85;box-shadow:0 2px 0 #bba17f55;font-size:16px;line-height:1.3;text-align:center;pointer-events:none}
-#pn-reply .row:not(.sizes) span:before{content:"";width:14px;height:14px;border:1.5px solid #ad8a61;border-radius:50%;background:#fffdf8;flex:none}
 #pn-reply .sizes span{font-size:19px;font-weight:600}
 #pn-reply .row input:checked+span{background:var(--wine);border-color:var(--wine);color:white;box-shadow:0 2px 0 #4b2925}
 #pn-reply .row input:checked+span:before{background:var(--wine);border-color:white;box-shadow:inset 0 0 0 3px white}
@@ -56,8 +55,8 @@ html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
 #pn-reply .row label:active span,#pn-reply button:active:not(:disabled){transform:translateY(1px);box-shadow:none;filter:brightness(.91)}
 @media(hover:hover){#pn-reply .row label:hover input:not(:checked)+span,#pn-reply .back:hover,#pn-reply .foodToggle:hover{background:#f1dfc2;border-color:#926842}
 #pn-reply .send:hover,#pn-reply .accept:hover{background:#5a2e2a}}
-@media(max-width:410px){#pn-reply .row{gap:7px}#pn-reply .row span{font-size:15px;gap:5px}#pn-reply .row:not(.sizes) span:before{width:12px;height:12px}}
-@media(max-width:360px){#pn-reply .row{gap:6px}#pn-reply .row span{gap:4px}#pn-reply .row:not(.sizes) span:before{width:10px;height:10px}}
+@media(max-width:410px){#pn-reply .row{gap:7px}#pn-reply .row span{font-size:15px;gap:5px}}
+@media(max-width:360px){#pn-reply .row{gap:6px}#pn-reply .row span{gap:4px}}
 #pn-reply .plus{margin-top:12px;padding-inline-start:13px;border-left:2px solid #d5b791}
 #pn-reply .plus label+label{margin-top:9px}
 #pn-reply .foodToggle{margin-top:16px;min-height:48px;padding:6px 12px;border-radius:12px;border:1px solid #d9c4a6;background:#fff9ef;display:flex;align-items:center;gap:7px;font-weight:500;font-size:15px;color:var(--wine);text-align:left;width:100%}
@@ -91,11 +90,62 @@ html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
 @media(max-height:620px){#pn-reply .pages{padding-block:10px}#pn-reply footer{padding-block:9px}#pn-reply .field,#pn-reply fieldset{margin-top:10px}}
 #pn-reply.tight header,#pn-reply.tight .meter{display:none}
 #pn-reply.tight footer{padding-block:7px}
-#pn-reply .row.times span{display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;gap:3px 5px;min-height:67px}
-#pn-reply .times strong{font-weight:500}
-#pn-reply .times time{grid-column:1/-1;font:500 15px/1.3 var(--body);font-variant-numeric:tabular-nums;white-space:nowrap;color:#775338}
-#pn-reply .times input:checked+span time{color:#ffecd0}
-#pn-reply .times time{font-size:clamp(13px,3.55vw,15px)}
+/* RSVP illustrations sit behind the native radio hit areas. */
+#pn-reply :is(.hosts,.times){display:grid;position:relative;margin-top:7px;text-align:center;color:#694934}
+#pn-reply :is(.hosts,.times) label{min-width:0;position:relative;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+#pn-reply :is(.hosts,.times) input{position:absolute;inset:0;opacity:0;margin:0;min-height:0;padding:0;height:100%;cursor:pointer;z-index:1;touch-action:manipulation}
+#pn-reply :is(.hosts,.times) span{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.35;height:100%}
+#pn-reply :is(.hosts,.times) b{font-weight:500;font-size:clamp(14px,4vw,16px)}
+#pn-reply :is(.hosts,.times) input:focus-visible+span{outline:2px solid var(--wine);outline-offset:-3px}
+#pn-reply :is(.hosts,.times) input:checked+span{background:#fae9d6;color:var(--wine);box-shadow:inset 0 0 0 1.5px #975343}
+#pn-reply :is(.hosts,.times) input:checked+span b{font-weight:600}
+#pn-reply .hosts{grid-template-columns:repeat(3,1fr);gap:8px}
+#pn-reply .hosts span{padding:4px 0 6px;border-radius:13px;background:#fffdf7;box-shadow:inset 0 0 0 1px #d5ba95}
+#pn-reply .hosts span:after{content:"";position:absolute;top:6px;right:6px;width:14px;height:14px;border-radius:50%;background:var(--wine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 8 3 3 5-6' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%;transform:scale(0)}
+#pn-reply .hosts input:checked+span:after{transform:scale(1)}
+#pn-reply .hosts span svg{display:block;width:min(86%,81px);height:46px;overflow:visible}
+#pn-reply .portrait,#pn-reply .little-love{transform-box:fill-box;transform-origin:50% 85%}
+#pn-reply .hosts label:nth-of-type(2),#pn-reply .portrait+.portrait{--lean:-9deg}
+#pn-reply .hosts input:checked+span .portrait{transform:rotate(var(--lean,9deg))}
+#pn-reply .little-love{transform:scale(.72)}
+#pn-reply input:checked+span .little-love{transform:translateY(-1px) scale(1.12)}
+#pn-reply .times{grid-template-columns:1fr 1fr;border:1px solid #d6bc98;border-radius:14px;overflow:hidden;background:linear-gradient(#faf0df,#fffdf7 65%)}
+#pn-reply .times span{padding:49px 0 8px;gap:1px}
+#pn-reply .times label:nth-child(2){border-left:1px solid #dfcbab}
+#pn-reply .times label:nth-child(3){grid-column:1/-1;border-top:1px solid #dfcbab}
+#pn-reply .times label:nth-child(3) span{flex-direction:row;gap:9px;padding:6px;min-height:44px}
+#pn-reply .times time{font:500 clamp(13px,3.65vw,15px)/1.3 var(--body);font-variant-numeric:tabular-nums;color:#795439}
+#pn-reply .times input:checked+span{background:linear-gradient(#ffedcd,#f9e6d1)}
+#pn-reply .times input:checked+span b:before{content:"";display:inline-block;width:8px;height:4px;border:solid currentColor;border-width:0 0 2px 2px;transform:translateY(-4px) rotate(-45deg);margin-right:6px}
+#pn-reply .sky{position:absolute;pointer-events:none;top:11px;left:8%;width:84%;height:42px}
+#pn-reply .day-track{display:block;width:100%;height:100%}
+#pn-reply .day-track g path{stroke-dasharray:1;stroke-dashoffset:1}
+#pn-reply .sky i{position:absolute;left:0;top:39px;width:8px;height:8px;transform:translate(-50%,-50%);background:#fffaf0;border:1.5px solid #b48d60;border-radius:50%}
+#pn-reply .sky i:nth-of-type(2){left:50%;top:10px}
+#pn-reply .sky i:last-of-type{left:100%}
+@property --travel{syntax:"<number>";inherits:false;initial-value:0}
+#pn-reply .sun{--pn-travel:0;position:absolute;width:38px;height:38px;top:calc(10px + 29px * var(--pn-travel) * var(--pn-travel));left:calc(50% + 50% * var(--pn-travel));transform:translate(-50%,-50%);filter:drop-shadow(0 0 4px #f4ba5499)}
+#pn-reply .times label:first-child:has(:checked)~.sky .sun{--pn-travel:-.58}
+#pn-reply .times label:nth-child(2):has(:checked)~.sky .sun{--pn-travel:.58}
+#pn-reply .times label:first-child:has(:checked)~.sky g path:first-child,
+#pn-reply .times label:nth-child(2):has(:checked)~.sky g path:last-child,
+#pn-reply .times label:nth-child(3):has(:checked)~.sky g path{stroke-dashoffset:0}
+#pn-reply .times label:nth-child(3):has(:checked)~.sky g path+path{transition-delay:.24s}
+@media(hover:hover){
+ #pn-reply :is(.hosts,.times) label:hover input:not(:checked)+span{background:#fcf0dc}
+}
+@media(prefers-reduced-motion:no-preference){
+ #pn-reply .hosts span,#pn-reply .portrait,#pn-reply .hosts span:after,#pn-reply .little-love{transition:transform .44s cubic-bezier(.25,1.6,.46,1),background-color .24s,box-shadow .24s}
+ #pn-reply .hosts input:active+span{transform:scale(.95)}
+ #pn-reply .hosts input:checked+span .portrait{animation:pn-nod .58s ease-out}
+ #pn-reply input:checked+span .little-love{animation:pn-heartbeat .64s ease-out}
+ #pn-reply .sun{transition:--pn-travel .52s ease-in-out}
+ #pn-reply .sun path{animation:pn-rays 28s linear infinite}
+ #pn-reply .day-track g path{transition:stroke-dashoffset .42s ease-in-out}
+ @keyframes pn-nod{0%{transform:none}44%{transform:translateY(-3px) rotate(var(--lean,9deg)) scale(1.05)}75%{transform:rotate(var(--lean,9deg)) scale(.97)}}
+ @keyframes pn-heartbeat{0%{transform:scale(.4)}55%{transform:translateY(-1px) scale(1.35)}}
+ @keyframes pn-rays{to{transform:rotate(360deg)}}
+}
 #pn-reply .wish-paper{padding:14px 15px 12px;text-align:center;background:linear-gradient(155deg,#fff6ea,#f8e6dc 85%);border:1px solid #d2af92;border-radius:14px;box-shadow:inset 0 0 0 4px #fffbf1,0 3px 9px #7c43270c}
 #pn-reply .wish-paper svg{display:block;width:136px;height:27px;margin:0 auto 6px;fill:none;stroke:var(--wine);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
 #pn-reply .wish-paper h2{color:var(--wine);font-size:clamp(17px,4.8vw,21px);font-weight:600;line-height:1.5;text-wrap:balance}
@@ -111,15 +161,8 @@ html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
 #pn-reply .thanks .edit-note{margin:18px auto 0;padding:12px 4px 0;border-top:1px solid #e7d5bc;color:var(--soft);font-size:14px;text-wrap:balance}
 #pn-reply .thanks .date{margin:16px 0 0}
 @media(max-width:380px){
- #pn-reply .times time{font-size:13px}
- #pn-reply .row.times span{gap:4px 3px}
  #pn-reply .wish-paper{padding:12px}
  #pn-reply .wish-paper p{font-size:13px}
-}
-@media(max-width:350px){
- #pn-reply .row.times span{display:flex;flex-direction:column}
- #pn-reply .row.times span:before{display:none}
- #pn-reply .times time{font-size:12px;letter-spacing:-.2px}
 }
 @media(prefers-reduced-motion:no-preference){
  #pn-reply .wish-paper path{stroke-dasharray:1;animation:pn-wish-ink 1.1s ease-in-out both}
@@ -167,17 +210,72 @@ modal.innerHTML=`
    <div class="plus" hidden></div>
    </div>
    <fieldset><legend data-en="Guest of">คุณเป็นแขกของใคร</legend>
-   <div class="row">
-   <label><input type="radio" name="side" value="ปิ่น"><span data-en="Pin">ปิ่น</span></label>
-   <label><input type="radio" name="side" value="นินจา"><span data-en="Ninja">นินจา</span></label>
-   <label><input type="radio" name="side" value="ทั้งคู่"><span data-en="Both">ทั้งคู่</span></label>
+   <div class="hosts">
+    <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+     <defs>
+      <g id="pn-pin" stroke="#654030" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+       <path fill="#fffdf7" stroke="#b6946a" d="M12 18Q4 21 3 43L14 41 21 45 32 42 45 44Q43 20 35 17"/>
+       <circle cx="24" cy="10" r="8" fill="#714939"/>
+       <path d="M11 41Q13 34 24 34T37 41Q25 46 11 41Z" fill="#fffdf8"/>
+       <path d="M10 23Q8 8 24 8T38 23V29Q38 36 24 37T10 23Z" fill="#ffebd6"/>
+       <path d="M10 25C3 5 29 3 33 12Q43 14 38 26Q31 24 30 16Q26 23 10 25Z" fill="#714939"/>
+       <path d="M13 15Q19 8 27 11" stroke="#c28c69" fill="none"/>
+       <g fill="#fff8e9" stroke="#a7754e" stroke-width="1">
+        <path d="M12 12C6 7 4 14 9 15C4 19 12 22 12 17C15 22 20 16 15 14C20 11 13 7 12 12Z"/>
+        <circle cx="12" cy="14.5" r="1.6" fill="#e6b569"/>
+        <circle cx="10" cy="31" r="1.9"/><circle cx="38" cy="31" r="1.9"/>
+       </g>
+       <use href="#pn-smile"/>
+      </g>
+      <g id="pn-ninja" stroke="#57382b" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+       <path d="M9 42Q12 34 24 34T39 42Q24 46 9 42Z" fill="#79513a"/>
+       <path fill="#fff9ee" d="M16 36 24 44 32 36Z"/>
+       <path fill="#ffe5cc" d="M10 21C3 19 5 30 11 29Q14 37 24 37T37 29C43 29 45 19 38 21V15H10Z"/>
+       <path fill="#583a30" d="M10 24Q3 15 11 10Q10 6 16 7C22 2 32 6 33 9Q44 8 38 24L33 16Q31 20 24 21L26 17Q21 21 15 21L16 17Z"/>
+       <path d="M15 12Q20 8 25 9M29 10Q33 11 34 14" stroke="#ac775a" fill="none"/>
+       <path fill="#994c46" d="M24 40 19 37Q17 40 19 43L24 41 29 43Q31 40 29 37Z"/>
+       <use href="#pn-smile"/>
+      </g>
+      <g id="pn-smile" fill="none">
+       <path d="M15 29h2m14 0h2" stroke="#eeae97" stroke-width="2.8"/>
+       <path d="M16 25q2 3 4 0m8 0q2 3 4 0M21 30q3 3 6 0"/>
+      </g>
+     </defs>
+    </svg>
+    <label><input type="radio" name="side" value="ปิ่น"><span>
+      <svg viewBox="0 0 84 50" aria-hidden="true"><g class="portrait"><use href="#pn-pin" x="18" y="1"/></g></svg>
+      <b data-en="Pin">ปิ่น</b></span></label>
+    <label><input type="radio" name="side" value="นินจา"><span>
+      <svg viewBox="0 0 84 50" aria-hidden="true"><g class="portrait"><use href="#pn-ninja" x="18" y="1"/></g></svg>
+      <b data-en="Ninja">นินจา</b></span></label>
+    <label><input type="radio" name="side" value="ทั้งคู่"><span>
+      <svg viewBox="0 0 84 50" aria-hidden="true">
+        <g class="portrait"><use href="#pn-pin" transform="translate(3 7) scale(.88)"/></g>
+        <g class="portrait"><use href="#pn-ninja" transform="translate(39 7) scale(.88)"/></g>
+        <path class="little-love" fill="#ad534d" d="M42 11C25 0 42-2 42 5C43-2 59 0 42 11Z"/>
+      </svg>
+      <b data-en="Both">ทั้งคู่</b></span></label>
    </div></fieldset>
    <div class="joining">
    <fieldset><legend data-en="When will you join us?">สะดวกมาช่วงไหน</legend>
-   <div class="row times">
-   <label><input type="radio" name="slot" value="เช้า"><span><strong data-en="Morning">พิธีเช้า</strong><time></time></span></label>
-   <label><input type="radio" name="slot" value="กลางวัน"><span><strong data-en="Lunch">กลางวัน</strong><time></time></span></label>
-   <label><input type="radio" name="slot" value="ทั้งสองช่วง"><span><strong data-en="Both">ทั้งสองช่วง</strong><time></time></span></label>
+   <div class="times">
+    <label><input type="radio" name="slot" value="เช้า"><span><b data-en="Morning">พิธีเช้า</b><time></time></span></label>
+    <label><input type="radio" name="slot" value="กลางวัน"><span><b data-en="Lunch">กลางวัน</b><time></time></span></label>
+    <label><input type="radio" name="slot" value="ทั้งสองช่วง"><span><b data-en="Both">ทั้งสองช่วง</b><time></time></span></label>
+    <div class="sky" aria-hidden="true">
+     <svg class="day-track" viewBox="0 0 300 42" preserveAspectRatio="none" fill="none" stroke-linecap="round">
+      <path d="M1 39 Q150 -19 299 39" stroke="#bd9d75" stroke-width="1.6" stroke-dasharray="2 5"/>
+      <g stroke="#c48433" stroke-width="3">
+       <path pathLength="1" d="M1 39 Q75.5 10 150 10"/>
+       <path pathLength="1" d="M150 10 Q224.5 10 299 39"/>
+      </g>
+     </svg>
+     <i></i><i></i><i></i>
+     <svg class="sun" viewBox="-20 -20 40 40">
+      <circle r="12" fill="#fff7db"/><circle r="9" fill="#f5bf61" stroke="#c4873a" stroke-width="1.25"/>
+      <path stroke="#c4873a" stroke-width="1.9" stroke-linecap="round" d="M0-13V-17M0 13V17M13 0H17M-13 0H-17M9.2 9.2l3 3M-9.2-9.2l-3-3M9.2-9.2l3-3M-9.2 9.2l-3 3"/>
+     </svg>
+    </div>
    </div></fieldset>
    <button class="foodToggle" aria-expanded="false" type="button" aria-controls="pn-food"><span data-en="Allergies or dietary needs (optional)">อาหารที่แพ้หรือทานไม่ได้ (ถ้ามี)</span><b aria-hidden="true">+</b></button>
    <div class="foodBox" hidden><textarea id="pn-food" aria-label="อาหารที่แพ้หรือทานไม่ได้" name="food" rows="2" maxlength="300" placeholder="เช่น แพ้ถั่ว 1 คน" data-hint="e.g. One guest has a nut allergy"></textarea></div>

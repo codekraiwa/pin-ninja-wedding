@@ -236,7 +236,7 @@ modal.innerHTML=`
    <h2 tabindex="-1" data-en="Your details">ข้อมูลของคุณ</h2>
    <input hidden tabindex="-1" name="website" autocomplete="off">
    <label class="field"><span data-en="Nickname">ชื่อเล่น</span><input name="guest" maxlength="100" autocomplete="nickname" placeholder="ชื่อที่ปิ่นหรือนินจาใช้เรียกคุณ" data-hint="What do Ninja and Pin call you?" enterkeyhint="next" required></label>
-   <label class="phone field"><span data-en="Mobile number">เบอร์โทรศัพท์</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" enterkeyhint="done" required></label>
+   <label class="phone field"><span data-en="Mobile number">เบอร์โทรศัพท์</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="เช่น 081-234-5678" data-hint="e.g. 081-234-5678" maxlength="22" enterkeyhint="done" required></label>
    <div class="party">
     <div class="party-line" role="group" aria-labelledby="pn-size-label">
      <div id="pn-size-label"><span data-en="Party size">มากันกี่คน</span><small data-en="Including you">นับรวมคุณด้วย</small></div>
@@ -404,7 +404,7 @@ const maxParty=4, fewer=$('.fewer'), more=$('.more'), total=$('.guest-stepper .g
 const companions=Array.from({length:maxParty-1},(_,index)=>{
   const n=index+1;
   const label=document.createElement('label');
-  label.innerHTML='<b aria-hidden="true">'+n+'</b><input name="extra'+n+'" maxlength="100" autocomplete="off" required>';
+  label.innerHTML='<b aria-hidden="true">'+(index+2)+'</b><input name="extra'+n+'" maxlength="100" autocomplete="off" required>';
   $('.plus').append(label);
   const input=label.querySelector('input');
   input.addEventListener('keydown',event=>{
@@ -434,7 +434,7 @@ function quantity(next=count){
   companions.forEach((input,i)=>{
     input.disabled=input.parentElement.hidden=i>=count-1;
     input.placeholder=t('ชื่อเล่น','Nickname');
-    input.setAttribute('aria-label',t('ชื่อเล่นผู้ติดตามคนที่ '+(i+1),'Guest '+(i+1)+' nickname'));
+    input.setAttribute('aria-label',t('ชื่อเล่นคนที่ '+(i+2),'Guest '+(i+2)+' nickname'));
     input.enterKeyHint=i<count-2?'next':'done';
   });
 }
@@ -558,7 +558,7 @@ function check(p){
  if(!p.name)return error(t('กรุณาใส่ชื่อเล่น','Please enter your nickname.'),fields.guest);
  if(p.yes&&!/^\+?\d{8,15}$/.test(p.phone))return error(t('กรุณาตรวจเบอร์โทรศัพท์อีกครั้ง','Please check your phone number.'),fields.phone);
  const i=p.guests.indexOf('');
- if(i>=0)return error(t('กรุณาใส่ชื่อเล่นคนที่ '+(i+1),'Please enter guest '+(i+1)+'’s nickname.'),fields['extra'+(i+1)]);
+ if(i>=0)return error(t('กรุณาใส่ชื่อเล่นคนที่ '+(i+2),'Please enter guest '+(i+2)+'’s nickname.'),fields['extra'+(i+1)]);
  if(!p.side)return error(t('เลือกว่าคุณเป็นแขกของใคร','Please choose who invited you.'),fields.side[0]);
  if(p.yes&&!p.slot)return error(t('เลือกช่วงที่สะดวกมาร่วมงาน','Please choose when you’ll join us.'),fields.slot[0]);
  return true;

@@ -10,7 +10,7 @@ html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
 #rsvp .rsvp{padding:14px 0;margin:16px auto 5px}
 #rsvp .rsvp .action{margin:0;min-height:50px;padding:10px 24px;font-size:16px;gap:11px}
 #rsvp .rsvp p{margin:9px 0 0;font-size:14px;color:var(--umber)}
-#pn-reply{--wine:#743f39;--line:#ddccb5;--soft:#7b614e;--gutter:clamp(17px,5.3vw,27px);--room:calc(100vh - 24px);--room:min(calc(100dvh - 24px),var(--avail,100dvh));color:var(--ink);background:linear-gradient(#f7efdf,#fffaf2 116px);padding:0;border:1px solid #d3bd9e;border-radius:22px;width:min(452px,calc(100% - 22px));max-width:none;max-height:none;margin:auto;font:400 16px/1.5 var(--body);box-shadow:0 14px 70px #40241545,inset 0 0 0 4px #fff9ed,inset 0 0 0 5px #eadcc9;overscroll-behavior:contain}
+#pn-reply{--wine:#743f39;--line:#ddccb5;--soft:#7b614e;--gutter:clamp(17px,5.3vw,27px);--room:calc(100vh - 24px);--room:min(calc(100dvh - 24px),var(--avail,100dvh));color:var(--ink);background:linear-gradient(#f7efdf,#fffaf2 116px);padding:0;border:1px solid #d3bd9e;border-radius:22px;width:min(480px,calc(100% - 16px));max-width:none;max-height:none;margin:auto;font:400 16px/1.5 var(--body);box-shadow:0 14px 70px #40241545,inset 0 0 0 4px #fff9ed,inset 0 0 0 5px #eadcc9;overscroll-behavior:contain}
 #pn-reply::backdrop{background:#35221980;backdrop-filter:blur(6px)}
 #pn-reply [hidden]{display:none!important}
 #pn-reply *{box-sizing:border-box}
@@ -23,7 +23,9 @@ html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
 #pn-reply .meter{display:flex;gap:5px;margin:4px var(--gutter) 0}
 #pn-reply .meter b{flex:1;height:3px;border-radius:4px;background:#eadfce}
 #pn-reply .meter b.on{background:#a77b51}
-#pn-reply .pages{padding:16px var(--gutter) 17px;overflow:auto;overscroll-behavior:contain;scroll-padding-block:12px;scrollbar-width:thin}
+#pn-reply.details form{height:min(752px,var(--room))}
+#pn-reply .pages{flex:1 1 auto;min-height:0;padding:14px var(--gutter) 15px;overflow:auto;overflow-anchor:none;overscroll-behavior:contain;scroll-padding-block:10px;scrollbar-width:thin;scrollbar-gutter:stable;padding-right:calc(var(--gutter) - 5px)}
+#pn-reply header,#pn-reply footer,#pn-reply .meter{flex-shrink:0}
 #pn-reply .pages>div{margin:0}
 #pn-reply h2{margin:0;font:500 clamp(20px,5.45vw,23px)/1.4 var(--body);letter-spacing:0;outline:none}
 #pn-reply .intro,#pn-reply .thanks{text-align:center;padding:0 0 7px}
@@ -35,29 +37,36 @@ html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
 #pn-reply svg.icon{flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 #pn-reply .choose svg:last-child{margin-left:auto;width:17px}
 #pn-reply .sub{font-size:14px;color:var(--soft);margin:3px 0 0}
-#pn-reply label,#pn-reply legend{display:block;font-weight:500;font-size:15px;padding:0}
+#pn-reply label,#pn-reply legend{display:block;font-weight:500;font-size:16px;padding:0}
 #pn-reply .field,#pn-reply fieldset{margin:14px 0 0}
 #pn-reply small{font-weight:400;font-size:13px;color:var(--soft);margin-inline-start:5px}
-#pn-reply input,#pn-reply textarea{display:block;width:100%;min-height:46px;border-radius:10px;border:1px solid #cdb89d;background:#fffefa;color:var(--ink);font:400 16px/1.45 var(--body);padding:10px 12px;margin-top:5px;resize:vertical}
+#pn-reply input,#pn-reply textarea{display:block;width:100%;min-height:49px;border-radius:10px;border:1px solid #cdb89d;background:#fffefa;color:var(--ink);font:400 16px/1.45 var(--body);padding:10px 12px;margin-top:5px;resize:vertical}
 #pn-reply input::placeholder,#pn-reply textarea::placeholder{color:#8c7c6a;font-weight:400}
 #pn-reply :is(input,textarea):focus{outline:2px solid #9b734f;outline-offset:0}
 #pn-reply fieldset{padding:0;border:0;min-width:0}
-#pn-reply .row{display:flex;gap:7px;margin-top:6px}
-#pn-reply .row label{position:relative;flex:1;text-align:center;margin:0;cursor:pointer;min-width:0}
-#pn-reply .row input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer;z-index:1}
-#pn-reply .row span{display:flex;align-items:center;justify-content:center;background:#fffdf7;min-height:46px;height:100%;border:1px solid #cfbc9f;border-radius:10px;font-size:15px;line-height:1.25;padding:6px 2px;transition:background .14s,color .14s}
-#pn-reply .sizes span{font-size:18px}
-#pn-reply .row input:checked+span{background:#715039;color:#fffaf0;border-color:#715039}
+#pn-reply .row{display:flex;gap:9px;margin-top:7px}
+#pn-reply .row label{position:relative;flex:1;min-width:0;margin:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+#pn-reply .row input{position:absolute;inset:0;appearance:none;-webkit-appearance:none;opacity:0;width:100%;height:100%;padding:0;margin:0;border:0;min-height:0;cursor:pointer;touch-action:manipulation;z-index:1}
+#pn-reply .row span{display:flex;justify-content:center;align-items:center;gap:7px;min-height:50px;height:100%;padding:7px 3px;border-radius:13px;background:#f8eddb;color:#593d29;border:1px solid #c9ac85;box-shadow:0 2px 0 #bba17f55;font-size:16px;line-height:1.3;text-align:center;pointer-events:none}
+#pn-reply .row:not(.sizes) span:before{content:"";width:14px;height:14px;border:1.5px solid #ad8a61;border-radius:50%;background:#fffdf8;flex:none}
+#pn-reply .sizes span{font-size:19px;font-weight:600}
+#pn-reply .row input:checked+span{background:var(--wine);border-color:var(--wine);color:white;box-shadow:0 2px 0 #4b2925}
+#pn-reply .row input:checked+span:before{background:var(--wine);border-color:white;box-shadow:inset 0 0 0 3px white}
 #pn-reply .row input:focus-visible+span{outline:3px solid var(--umber);outline-offset:2px}
+#pn-reply .row label:active span,#pn-reply button:active:not(:disabled){transform:translateY(1px);box-shadow:none;filter:brightness(.91)}
+@media(hover:hover){#pn-reply .row label:hover input:not(:checked)+span,#pn-reply .back:hover,#pn-reply .foodToggle:hover{background:#f1dfc2;border-color:#926842}
+#pn-reply .send:hover,#pn-reply .accept:hover{background:#5a2e2a}}
+@media(max-width:410px){#pn-reply .row{gap:7px}#pn-reply .row span{font-size:15px;gap:5px}#pn-reply .row:not(.sizes) span:before{width:12px;height:12px}}
+@media(max-width:360px){#pn-reply .row{gap:6px}#pn-reply .row span{gap:4px}#pn-reply .row:not(.sizes) span:before{width:10px;height:10px}}
 #pn-reply .plus{margin-top:12px;padding-inline-start:13px;border-left:2px solid #d5b791}
 #pn-reply .plus label+label{margin-top:9px}
-#pn-reply .foodToggle{margin-top:8px;display:flex;align-items:center;gap:7px;font-weight:500;font-size:15px;color:var(--wine);text-align:left;width:100%}
-#pn-reply .foodToggle b{font:23px Georgia;margin-left:auto}
-#pn-reply .foodBox textarea{margin-top:0}
+#pn-reply .foodToggle{margin-top:16px;min-height:48px;padding:6px 12px;border-radius:12px;border:1px solid #d9c4a6;background:#fff9ef;display:flex;align-items:center;gap:7px;font-weight:500;font-size:15px;color:var(--wine);text-align:left;width:100%}
+#pn-reply .foodToggle b{font:23px Georgia;margin-left:auto;text-align:center;width:28px;border-radius:50%;background:#f2e4d1;flex:none}
+#pn-reply .foodBox textarea{margin-top:8px}
 #pn-reply button:disabled{opacity:.64;cursor:default}
-#pn-reply footer{padding:12px var(--gutter) max(17px,env(safe-area-inset-bottom));margin:0 5px;box-shadow:0 -5px 20px #55362107;border-top:1px solid #ebdfce}
+#pn-reply footer{padding:12px calc(var(--gutter) - 5px) max(17px,env(safe-area-inset-bottom));margin:0 5px;box-shadow:0 -5px 20px #55362107;border-top:1px solid #ebdfce}
 #pn-reply .controls{display:flex;gap:16px;align-items:center}
-#pn-reply .back{font-size:15px;min-width:52px}
+#pn-reply .back{font-size:15px;min-height:49px;min-width:88px;border-radius:12px;border:1px solid #bb9e7a;background:#fff9ef}
 #pn-reply .send,#pn-reply .accept{background:var(--wine);color:#fffaf0;border-color:var(--wine)}
 #pn-reply .send{font-weight:500;flex:1;border-radius:12px;min-height:49px;padding:6px}
 #pn-reply .notice{color:#962d28;font-size:14px;text-align:center;margin:0 0 8px}
@@ -116,8 +125,13 @@ modal.innerHTML=`
   <div hidden>
    <h2 tabindex="-1" data-en="Your details">ข้อมูลของคุณ</h2>
    <input hidden tabindex="-1" name="website" autocomplete="off">
-   <label class="field"><span data-en="Nickname">ชื่อเล่น</span><input name="guest" maxlength="100" autocomplete="nickname" placeholder="ชื่อที่เราเรียกกัน" data-hint="What do we call you?" enterkeyhint="next" required></label>
+   <label class="field"><span data-en="Nickname">ชื่อเล่น</span><input name="guest" maxlength="100" autocomplete="nickname" placeholder="ชื่อที่นินจา/ปิ่น เรียก" data-hint="What do Ninja and Pin call you?" enterkeyhint="next" required></label>
    <label class="phone field"><span data-en="Mobile number">เบอร์โทรศัพท์</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" enterkeyhint="done" required></label>
+   <div class="party">
+   <fieldset><legend data-en="Number of guests, including you">จำนวนคนที่มา (รวมคุณด้วย)</legend>
+   <div class="row sizes"><label><input name="party" type="radio" value="1" checked><span>1</span></label><label><input name="party" type="radio" value="2"><span>2</span></label><label><input name="party" type="radio" value="3"><span>3</span></label><label><input name="party" type="radio" value="4"><span>4</span></label></div></fieldset>
+   <div class="plus" hidden></div>
+   </div>
    <fieldset><legend data-en="Guest of">คุณเป็นแขกของใคร</legend>
    <div class="row">
    <label><input type="radio" name="side" value="ปิ่น"><span data-en="Pin">ปิ่น</span></label>
@@ -128,13 +142,10 @@ modal.innerHTML=`
    <fieldset><legend data-en="When will you join us?">สะดวกมาช่วงไหน</legend>
    <div class="row">
    <label><input type="radio" name="slot" value="เช้า"><span data-en="Morning">พิธีเช้า</span></label>
-   <label><input type="radio" name="slot" value="กลางวัน"><span data-en="Lunch">เลี้ยงกลางวัน</span></label>
+   <label><input type="radio" name="slot" value="กลางวัน"><span data-en="Lunch">กลางวัน</span></label>
    <label><input type="radio" name="slot" value="ทั้งสองช่วง"><span data-en="Both">ทั้งสองช่วง</span></label>
    </div></fieldset>
-   <fieldset><legend data-en="Number of guests, including you">มากี่คน รวมคุณด้วย</legend>
-   <div class="row sizes"><label><input name="party" type="radio" value="1" checked><span>1</span></label><label><input name="party" type="radio" value="2"><span>2</span></label><label><input name="party" type="radio" value="3"><span>3</span></label><label><input name="party" type="radio" value="4"><span>4</span></label></div></fieldset>
-   <div class="plus" hidden></div>
-   <button class="foodToggle" aria-expanded="false" type="button" aria-controls="pn-food"><span data-en="Allergies or dietary needs (optional)">แจ้งอาหารที่แพ้หรือทานไม่ได้ (ถ้ามี)</span><b aria-hidden="true">+</b></button>
+   <button class="foodToggle" aria-expanded="false" type="button" aria-controls="pn-food"><span data-en="Allergies or dietary needs (optional)">อาหารที่แพ้หรือทานไม่ได้ (ถ้ามี)</span><b aria-hidden="true">+</b></button>
    <div class="foodBox" hidden><textarea id="pn-food" aria-label="อาหารที่แพ้หรือทานไม่ได้" name="food" rows="2" maxlength="300" placeholder="เช่น แพ้ถั่ว 1 คน" data-hint="e.g. One guest has a nut allergy"></textarea></div>
    </div>
   </div>
@@ -183,10 +194,7 @@ function quantity(){
     label.querySelector('input').disabled=label.hidden;
   });
 }
-$('.sizes').onchange=()=>{
-  quantity();
-  if(count>1) $('.sizes').parentElement.scrollIntoView({block:'start',behavior:'instant'});
-};
+$('.sizes').onchange=quantity;
 function showFood(visible){
   $('.foodToggle').setAttribute('aria-expanded',String(visible));
   $('.foodToggle b').textContent=visible?'−':'+';
@@ -221,7 +229,8 @@ function page(index){
   modal.querySelectorAll('.meter b').forEach((bar,i)=>bar.classList.toggle('on',i<=index));
   $('.meter').hidden=index===3;
   $('footer').hidden=index===0;
-  $('.joining').hidden=$('.phone').hidden=!yes;
+  modal.classList.toggle('details',index===1&&yes);
+  $('.party').hidden=$('.joining').hidden=$('.phone').hidden=!yes;
   send.disabled=!endpoint&&index===2;
   back.hidden=index===3;
   send.textContent=['',t('ตรวจคำตอบ','Review'),endpoint?t('ยืนยันคำตอบ','Confirm RSVP'):t('ตัวอย่างเท่านั้น','Preview only'),t('กลับไปที่การ์ด','Back to invitation')][index];
@@ -264,10 +273,18 @@ function fitKeyboard(){
   modal.classList.toggle('tight',keyboard);
   modal.style.setProperty('--avail',Math.max(155,view.height-18)+'px');
   modal.style.top=keyboard?(2*view.offsetTop+view.height-window.innerHeight)+'px':'';
-  if(keyboard&&document.activeElement?.matches('input,textarea'))document.activeElement.scrollIntoView({block:'nearest',behavior:'instant'});
+  const active=document.activeElement;
+  if(keyboard&&active?.matches('textarea,input:not([type=radio])')){
+    const frame=pages.getBoundingClientRect(),rect=active.getBoundingClientRect();
+    if(rect.bottom>frame.bottom)pages.scrollTop+=rect.bottom-frame.bottom+8;
+    else if(rect.top<frame.top)pages.scrollTop-=frame.top-rect.top+8;
+  }
 }
 window.visualViewport?.addEventListener('resize',fitKeyboard);
 window.visualViewport?.addEventListener('scroll',fitKeyboard);
+fields.guest.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.isComposing&&yes){e.preventDefault();fields.phone.focus();}
+});
 function data(){
  const yes=joining();
  return {yes,name:fields.guest.value.trim(),phone:yes?fields.phone.value.replace(/[\s().-]/g,''):'',
@@ -278,10 +295,10 @@ function data(){
 function check(p){
  if(!p.name)return error(t('ใส่ชื่อเล่นของคุณก่อนนะคะ','Please enter your nickname.'),fields.guest);
  if(p.yes&&!/^\+?\d{8,15}$/.test(p.phone))return error(t('กรุณาตรวจเบอร์โทรศัพท์อีกครั้ง','Please check your phone number.'),fields.phone);
- if(!p.side)return error(t('เลือกว่าคุณเป็นแขกของใคร','Please choose who invited you.'),fields.side[0]);
- if(p.yes&&!p.slot)return error(t('เลือกช่วงที่สะดวกมาร่วมงาน','Please choose when you’ll join us.'),fields.slot[0]);
  const i=p.guests.indexOf('');
  if(i>=0)return error(t('ใส่ชื่อเล่นผู้ติดตามคนที่ '+(i+1),'Please enter guest '+(i+1)+'’s nickname.'),fields['extra'+(i+1)]);
+ if(!p.side)return error(t('เลือกว่าคุณเป็นแขกของใคร','Please choose who invited you.'),fields.side[0]);
+ if(p.yes&&!p.slot)return error(t('เลือกช่วงที่สะดวกมาร่วมงาน','Please choose when you’ll join us.'),fields.slot[0]);
  return true;
 }
 open.onclick=()=>{modal.showModal();fitKeyboard();page(step);};

@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const preview= new URLSearchParams(location.search).get('rsvp')==='preview';
+const mode=new URLSearchParams(location.search).get('rsvp'),guestDemo=mode==='progress-preview',preview=mode==='preview'||guestDemo;
 const endpoint=preview?'':'https://script.google.com/macros/s/AKfycbwVl3ClYk2Fe2GVAoNlbi_ip9VRjFP4wJEbAxdRUVYUqMfRPbdjvkIwNJmewIGinmjb/exec';
 const area = document.querySelector('#rsvp .rsvp');
 if (!area) return;
@@ -222,6 +222,17 @@ html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
 #pn-reply .change-choice{color:var(--wine);font-size:15px;text-decoration:underline;text-underline-offset:4px}
 #pn-reply .reload-reply{margin:0 0 10px}
 #pn-reply .note.saved-before{font-size:14px}
+#pn-reply .guest-progress{position:relative;max-width:340px;margin:18px auto 6px;padding:12px 15px 16px;background:linear-gradient(115deg,#f7ebd9,#fcf5e8);border:1px solid #e7d3b8;border-radius:15px;color:#704a35;text-align:center}
+#pn-reply .guest-position{font-size:16px;line-height:1.5;color:var(--wine);font-weight:500;text-wrap:balance}
+#pn-reply .guest-progress .guest-position:empty{display:none}
+#pn-reply .guest-position strong{font:italic 600 26px/1.2 Georgia,serif;display:inline-block;white-space:nowrap;margin-inline:3px}
+#pn-reply .guest-stats{display:flex;align-items:baseline;justify-content:space-between;font-size:14px;line-height:1.45;gap:6px;margin:3px 0 10px}
+#pn-reply .guest-stats b{font:500 19px/1.3 Georgia,serif;color:var(--wine);font-variant-numeric:tabular-nums}
+#pn-reply .guest-rail{background:#e4d3bd;height:5px;border-radius:9px;margin-inline:5px}
+#pn-reply .guest-rail i{display:block;border-radius:9px;position:relative;height:100%;background:linear-gradient(90deg,#c49661,#88483c);width:0;transition:width 1.1s cubic-bezier(.22,.75,.25,1)}
+#pn-reply .guest-rail i:after{content:'♥';position:absolute;top:50%;right:0;transform:translate(50%,-50%);font:18px/1 Georgia,serif;color:#853e39;text-shadow:0 0 2px #fff8ed}
+#pn-reply .guest-demo{font-size:13px;color:#86542e;margin:0 0 8px}
+@media(prefers-reduced-motion:reduce){#pn-reply .guest-rail i{transition:none}}
 `;
 document.head.append(css);
 area.innerHTML = '<button type="button" class="action solid" aria-haspopup="dialog">ตอบรับคำเชิญ <span lang="en">RSVP</span></button><p>กรุณาตอบภายใน 1 กุมภาพันธ์ 2570</p>';
@@ -649,7 +660,50 @@ function clearCopied(){
   $('.forget-confirm').hidden=true;
   $('.forget').hidden=!storedOK;
 }
+const guestMarkup='<div class="guest-progress" hidden><div class="guest-position"></div><div class="guest-stats"><span></span><span><b></b> / 200</span></div><div class="guest-rail" role="progressbar" aria-valuemin="0" aria-valuemax="200"><i></i></div></div>';
+$('.intro').insertAdjacentHTML('beforeend',guestMarkup);
+$('.thanks .date').insertAdjacentHTML('beforebegin',guestMarkup);
+let publicCount=null,ownProgress=null,readingCount=false;
+function renderProgress(){
+  const personal=step===3;
+  const el=personal?$('.thanks .guest-progress'):$('.intro .guest-progress');
+  const info=personal?ownProgress:publicCount;
+  el.hidden=true;
+  if(!info||!Number.isSafeInteger(info.total)||info.total<0||info.goal!==200)return;
+  const {total,goal,start,end}=info;
+  const position=el.querySelector('.guest-position');
+  position.replaceChildren();
+  if(personal&&receipt?.yes&&Number.isInteger(start)&&start>0&&end<=total&&end-start+1===receipt.count){
+    const single=start===end,num=document.createElement('strong');
+    num.textContent=single?String(start):start+'–'+end;
+    position.append(single?t('คุณเป็นแขกคนที่ ','You’re guest '):t('คุณและผู้ติดตามอยู่ลำดับที่ ','Your group is '),num);
+  }
+  const caption=t('ยืนยันมาร่วมงานแล้ว','Confirmed guests');
+  el.querySelector('.guest-stats span').textContent=caption;
+  el.querySelector('.guest-stats b').textContent=String(total);
+  const rail=el.querySelector('.guest-rail');
+  rail.setAttribute('aria-label',caption);
+  rail.setAttribute('aria-valuenow',String(Math.min(total,goal)));
+  rail.setAttribute('aria-valuetext',total+t(' จาก ',' of ')+goal+t(' คน',' guests'));
+  el.hidden=false;
+  const fill=el.querySelector('i');
+  fill.style.width='0%';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{fill.style.width=Math.min(100,total*100/goal)+'%';}));
+}
+async function readGuestCount(){
+  if(!endpoint||readingCount)return;
+  readingCount=true;
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10500);
+  try{
+    const res=await fetch(endpoint,{method:'POST',body:JSON.stringify({op:'progress'}),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal});
+    const r=await res.json();
+    if(res.ok&&r.status==='progress')publicCount=r.progress;
+    else publicCount=null;
+  }catch{publicCount=null;}
+  finally{clearTimeout(timer);readingCount=false;if(step===0)renderProgress();}
+}
 function renderTools(){
+  if(step===0||step===3)renderProgress();
   reloadReply.hidden=true;
   if(step===3){
     clearCopied();
@@ -715,7 +769,7 @@ async function loadReply(){
     }
     if(r.status!=='loaded'||!r.data)throw Error('load');
     revision=r.version;storedOK=remember(access);changed=false;
-    receipt=r.data;
+    receipt=r.data;ownProgress=r.progress||null;
     populate(receipt);
     page(3);
   }catch{
@@ -749,7 +803,7 @@ $('.remove').onclick=()=>{
 open.onclick=()=>{
   modal.showModal();fitKeyboard();
   if(access&&(step===3||step===4||step===0&&!revision))loadReply();
-  else page(step===4?0:step);
+  else {page(step===4?0:step);if(step===0)readGuestCount();}
 };
 close.onclick=()=>modal.close();
 modal.addEventListener('cancel',e=>{if(pending)e.preventDefault();});
@@ -784,7 +838,7 @@ f.onsubmit=async e=>{
     }
     if(r.status!=='saved')throw Error('save');
     revision=r.version;storedOK=remember(access);changed=editing;
-    receipt=p;
+    receipt=p;ownProgress=r.progress||null;
     f.reset();quantity(1);showFood(false);
     $('.summary').replaceChildren();
     page(3);
@@ -802,5 +856,13 @@ function unlockForm(){
 }
 quantity();
 savedLabel();
+if(guestDemo){
+  receipt={yes:true,name:'ตัวอย่าง',count:3,slot:'ทั้งสองช่วง'};
+  ownProgress={total:26,start:24,end:26,goal:200};
+  $('.reply-actions').hidden=true;
+  $('.thanks').insertAdjacentHTML('afterbegin','<div class="guest-demo" data-en="Preview only · Sample guest count">ตัวอย่างเท่านั้น · จำนวนแขกสมมติ</div>');
+  step=3;
+  open.textContent='ดูตัวอย่างลำดับแขก';
+}
 if(preview||fromURL)open.click();
 })();

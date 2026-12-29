@@ -586,14 +586,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media print{.schedule .schedule-list::before{transform:translateX(-50%)!important;animation:none!important}.schedule .schedule-list li::after{animation:none!important;opacity:1!important}}
 
 
-/* A clear primary invitation action, with the ceremony and reception start times. */
+/* A clear primary invitation action, with the ceremony and reception time ranges. */
 #rsvp .closing-event{display:grid;justify-items:center;gap:7px;color:var(--ink);font-size:clamp(13px,3.75vw,16px);line-height:1.45}
 #rsvp .closing-date{font-weight:500;line-height:1.4}
 #rsvp .closing-event-hours{display:flex;justify-content:center;align-items:center;gap:11px;max-width:100%;color:var(--umber)}
-#rsvp .closing-event-hours>span{display:flex;align-items:baseline;justify-content:center;gap:3px;white-space:nowrap;font-size:clamp(11px,3.15vw,13px)}
+#rsvp .closing-event-hours>span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;white-space:nowrap;font-size:clamp(13px,3.5vw,15px)}
 #rsvp .closing-event-hours>span+span{border-left:1px solid #cbb18b;padding-left:11px}
-#rsvp .closing-event-hours time{font:600 clamp(21px,5.5vw,25px)/1 var(--display);font-variant-numeric:lining-nums tabular-nums;color:#74423b}
+#rsvp .closing-event-hours b{font:600 clamp(17px,5.1vw,22px)/1.1 var(--display);font-variant-numeric:lining-nums tabular-nums;color:#74423b}
 #rsvp .closing-event-hours small{font-size:inherit}
+#rsvp .closing-event-hours time{font:inherit}
 #rsvp .closing-place{font-size:clamp(12px,3.6vw,15px);line-height:1.4}
 #rsvp .rsvp{margin:clamp(17px,3svh,25px) auto 4px;padding:clamp(14px,2.4svh,19px) 0 13px;border-top:1px solid #d7c4a7;border-bottom:1px solid #d7c4a7}
 #rsvp .rsvp button.action.solid{
@@ -715,7 +716,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <li><img class="schedule-icon" src="schedule-art/procession.webp" alt="" aria-hidden="true" decoding="async"><time datetime="2027-03-28T08:00:00+07:00">08:00</time><div class="schedule-copy"><div><strong>แห่ขันหมาก</strong><span>Wedding procession</span></div></div></li>
 <li><img class="schedule-icon" src="schedule-art/rings.webp" alt="" aria-hidden="true" decoding="async"><time datetime="2027-03-28T08:45:00+07:00">08:45</time><div class="schedule-copy"><div><strong>หมั้นและสวมแหวน</strong><span>Engagement &amp; ring ceremony</span></div></div></li>
 <li><img class="schedule-icon" src="schedule-art/tea.webp" alt="" aria-hidden="true" decoding="async"><time datetime="2027-03-28T09:00:00+07:00">09:00</time><div class="schedule-copy"><div><strong>ยกน้ำชา</strong><span>Tea ceremony</span></div></div></li>
-<li><img class="schedule-icon" src="schedule-art/lunch.webp" alt="" aria-hidden="true" decoding="async"><time datetime="2027-03-28T12:00:00+07:00">12:00</time><div class="schedule-copy"><div><strong>งานเลี้ยงฉลองมงคลสมรส</strong><span>Wedding lunch</span></div></div></li>
+<li><img class="schedule-icon" src="schedule-art/lunch.webp" alt="" aria-hidden="true" decoding="async"><time datetime="2027-03-28T11:30:00+07:00">11:30</time><div class="schedule-copy"><div><strong>งานเลี้ยงฉลองมงคลสมรส</strong><span>Wedding lunch</span></div></div></li>
 <li><img class="schedule-icon" src="schedule-art/farewell.webp" alt="" aria-hidden="true" decoding="async"><time datetime="2027-03-28T14:00:00+07:00">14:00</time><div class="schedule-copy"><div><strong>เสร็จสิ้นงาน</strong><span>Farewell</span></div></div></li>
 </ol>
 </div>
@@ -748,9 +749,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <hr class="rule">
 <div class="closing-event">
   <p class="closing-date">28 มีนาคม 2570</p>
-  <div class="closing-event-hours" aria-label="เวลาเริ่มพิธีเช้าและงานเลี้ยง">
-    <span><time datetime="2027-03-28T08:00:00+07:00">08:00</time> น. <small>พิธีเช้า</small></span>
-    <span><time datetime="2027-03-28T12:00:00+07:00">12:00</time> น. <small>งานเลี้ยง</small></span>
+  <div class="closing-event-hours" aria-label="ช่วงเวลาพิธีเช้าและงานเลี้ยง">
+    <span><small>พิธีเช้า</small><b><time datetime="2027-03-28T08:00:00+07:00">08:00</time>–<time data-morning-end datetime="2027-03-28T11:30:00+07:00">11:30</time></b></span>
+    <span><small>งานเลี้ยงฉลอง</small><b><time datetime="2027-03-28T11:30:00+07:00">11:30</time>–<time datetime="2027-03-28T14:00:00+07:00">14:00</time></b></span>
   </div>
   <p class="closing-place">Eastin Grand Hotel Phayathai</p>
 </div>
@@ -1059,6 +1060,6 @@ document.getElementById("calendar").addEventListener("click",()=>{
  const a=document.createElement("a");a.href=url;a.download="Pin-Ninja-Wedding.ics";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 </script>
-<script src="rsvp.js?v=20261229-4"></script>
+<script src="rsvp.js?v=20261229-5"></script>
 </body>
 </html>

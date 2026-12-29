@@ -517,6 +517,74 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .js .schedule .schedule-list li,.js .schedule .schedule-icon{opacity:1!important;transform:none!important;animation:none!important}
 }
 
+
+/* The five events share a continuous, animated champagne timeline. */
+.schedule .schedule-list{
+  --icon-width:clamp(57px,18vw,84px);
+  --rail-width:12px;
+  --timeline-gap:clamp(7px,1.25svh,13px);
+  --timeline-gutter:clamp(7px,2vw,11px);
+  --rail-x:calc(var(--icon-width) + var(--timeline-gutter) + var(--rail-width)/2);
+  position:relative;isolation:isolate;grid-auto-rows:1fr;
+  gap:var(--timeline-gap);max-width:390px;
+}
+.schedule .schedule-list::before{
+  content:"";position:absolute;z-index:-1;left:var(--rail-x);
+  top:calc((100% - var(--timeline-gap)*4)/10);
+  bottom:calc((100% - var(--timeline-gap)*4)/10);
+  width:1px;transform:translateX(-50%);
+  background:linear-gradient(180deg,#c5a77e,#b28d59 48%,#c5a77e);
+  transform-origin:50% 0;
+}
+.schedule .schedule-list li{
+  position:relative;grid-template-columns:var(--icon-width) var(--rail-width) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);
+  column-gap:var(--timeline-gutter);row-gap:0;align-content:normal;
+}
+.schedule .schedule-list li::after{
+  content:"";grid-area:1/2;align-self:center;justify-self:center;
+  width:11px;height:11px;border-radius:50%;
+  background:#856244;border:2px solid #fbf4e7;
+  box-shadow:0 0 0 1px #b99563,0 2px 5px #a27d5026;
+  box-sizing:border-box;
+}
+.schedule .schedule-list .schedule-icon{grid-area:1/1;max-height:var(--row-height)}
+.schedule .schedule-list li>.schedule-copy{
+  grid-area:1/3;justify-self:center;align-self:center;
+  width:100%;min-width:0;display:grid;justify-items:center;gap:3px;
+  text-align:center;
+}
+.schedule .schedule-list time{display:block;width:auto;line-height:1.04}
+.schedule .schedule-list .schedule-copy>div{min-width:0;width:100%}
+@media(max-width:350px){
+  .schedule .schedule-list{--icon-width:49px;--rail-width:10px;--timeline-gutter:6px}
+  .schedule .schedule-list li::after{width:9px;height:9px}
+  .schedule .schedule-list span{font-size:13.5px}
+}
+@media(max-height:610px){
+  .schedule .schedule-list{--timeline-gap:5px;--row-height:55px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .js .schedule:not(.is-active) .schedule-list::before{transform:translateX(-50%) scaleY(0)}
+  .js .schedule.is-active .schedule-list::before{animation:timeline-ink-draw .90s .42s linear both}
+  .js .schedule.is-active .schedule-list li::after{
+    animation:timeline-point 1s cubic-bezier(.2,.7,.3,1) both;
+    animation-delay:calc(.36s + var(--i)*.21s);
+  }
+  .js .schedule.is-active .schedule-list li{animation-delay:calc(.32s + var(--i)*.21s)}
+  .js .schedule.is-active .schedule-icon{animation-delay:calc(.44s + var(--i)*.21s)}
+  @keyframes timeline-ink-draw{
+    from{transform:translateX(-50%) scaleY(0)}
+    to{transform:translateX(-50%) scaleY(1)}
+  }
+  @keyframes timeline-point{
+    0%{opacity:0;transform:scale(.45)}
+    45%{opacity:1;transform:scale(1.18);box-shadow:0 0 0 1px #b99563,0 0 0 5px #b9956329}
+    100%{opacity:1;transform:scale(1);box-shadow:0 0 0 1px #b99563,0 2px 5px #a27d5026}
+  }
+}
+@media print{.schedule .schedule-list::before{transform:translateX(-50%)!important;animation:none!important}.schedule .schedule-list li::after{animation:none!important;opacity:1!important}}
+
 </style>
 </head>
 <body>
@@ -562,11 +630,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div class="content">
 <p class="eyebrow reveal">March 28th, 2027</p><h2 id="schedule-title" class="reveal">Order of the day</h2>
 <ol class="schedule-list reveal" role="list">
-<li><img class="schedule-icon" src="schedule-art/procession.webp" alt="" aria-hidden="true" decoding="async"><time datetime="2027-03-28T08:00:00+07:00">08:00</time><div><strong>แห่ขันหมาก</strong><span>Wedding procession</span></div></li>
-<li><img class="schedule-icon" src="schedule-art/rings.webp" alt="" aria-hidden="true" decoding="async"><time datetime="2027-03-28T08:45:00+07:00">08:45</time><div><strong>หมั้นและสวมแหวน</strong><span>Engagement &amp; ring ceremony</span></div></li>
-<li><img class="schedule-icon" src="schedule-art/tea.webp" alt="" aria-hidden="true" decoding="async"><time datetime="2027-03-28T09:00:00+07:00">09:00</time><div><strong>ยกน้ำชา</strong><span>Tea ceremony</span></div></li>
-<li><img class="schedule-icon" src="schedule-art/lunch.webp" alt="" aria-hidden="true" decoding="async"><time datetime="2027-03-28T12:00:00+07:00">12:00</time><div><strong>งานเลี้ยงฉลองมงคลสมรส</strong><span>Wedding lunch</span></div></li>
-<li><img class="schedule-icon" src="schedule-art/farewell.webp" alt="" aria-hidden="true" decoding="async"><time datetime="2027-03-28T14:00:00+07:00">14:00</time><div><strong>เสร็จสิ้นงาน</strong><span>Farewell</span></div></li>
+<li><img class="schedule-icon" src="schedule-art/procession.webp" alt="" aria-hidden="true" decoding="async"><div class="schedule-copy"><time datetime="2027-03-28T08:00:00+07:00">08:00</time><div><strong>แห่ขันหมาก</strong><span>Wedding procession</span></div></div></li>
+<li><img class="schedule-icon" src="schedule-art/rings.webp" alt="" aria-hidden="true" decoding="async"><div class="schedule-copy"><time datetime="2027-03-28T08:45:00+07:00">08:45</time><div><strong>หมั้นและสวมแหวน</strong><span>Engagement &amp; ring ceremony</span></div></div></li>
+<li><img class="schedule-icon" src="schedule-art/tea.webp" alt="" aria-hidden="true" decoding="async"><div class="schedule-copy"><time datetime="2027-03-28T09:00:00+07:00">09:00</time><div><strong>ยกน้ำชา</strong><span>Tea ceremony</span></div></div></li>
+<li><img class="schedule-icon" src="schedule-art/lunch.webp" alt="" aria-hidden="true" decoding="async"><div class="schedule-copy"><time datetime="2027-03-28T12:00:00+07:00">12:00</time><div><strong>งานเลี้ยงฉลองมงคลสมรส</strong><span>Wedding lunch</span></div></div></li>
+<li><img class="schedule-icon" src="schedule-art/farewell.webp" alt="" aria-hidden="true" decoding="async"><div class="schedule-copy"><time datetime="2027-03-28T14:00:00+07:00">14:00</time><div><strong>เสร็จสิ้นงาน</strong><span>Farewell</span></div></div></li>
 </ol>
 </div>
 </section>

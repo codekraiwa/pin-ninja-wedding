@@ -26,7 +26,6 @@ html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
 #pn-reply.details form{height:min(836px,var(--room))}
 #pn-reply.details :is(.field,fieldset){margin-top:10px}
 #pn-reply.details .field input{min-height:45px;padding-block:8px;margin-top:3px}
-#pn-reply.details .sizes span{min-height:45px}
 #pn-reply.details .foodToggle{margin-top:11px;min-height:45px}
 #pn-reply.details .pages{padding-block:10px}
 #pn-reply.details footer{padding-block:9px max(12px,env(safe-area-inset-bottom))}
@@ -55,21 +54,32 @@ html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
 #pn-reply input::placeholder,#pn-reply textarea::placeholder{color:#8c7c6a;font-weight:400}
 #pn-reply :is(input,textarea):focus{outline:2px solid #9b734f;outline-offset:0}
 #pn-reply fieldset{padding:0;border:0;min-width:0}
-#pn-reply .row{display:flex;gap:9px;margin-top:7px}
-#pn-reply .row label{position:relative;flex:1;min-width:0;margin:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
-#pn-reply .row input{position:absolute;inset:0;appearance:none;-webkit-appearance:none;opacity:0;width:100%;height:100%;padding:0;margin:0;border:0;min-height:0;cursor:pointer;touch-action:manipulation;z-index:1}
-#pn-reply .row span{display:flex;justify-content:center;align-items:center;gap:7px;min-height:50px;height:100%;padding:7px 3px;border-radius:13px;background:#f8eddb;color:#593d29;border:1px solid #c9ac85;box-shadow:0 2px 0 #bba17f55;font-size:16px;line-height:1.3;text-align:center;pointer-events:none}
-#pn-reply .sizes span{font-size:19px;font-weight:600}
-#pn-reply .row input:checked+span{background:var(--wine);border-color:var(--wine);color:white;box-shadow:0 2px 0 #4b2925}
-#pn-reply .row input:checked+span:before{background:var(--wine);border-color:white;box-shadow:inset 0 0 0 3px white}
-#pn-reply .row input:focus-visible+span{outline:3px solid var(--umber);outline-offset:2px}
-#pn-reply .row label:active span,#pn-reply button:active:not(:disabled){transform:translateY(1px);box-shadow:none;filter:brightness(.91)}
-@media(hover:hover){#pn-reply .row label:hover input:not(:checked)+span,#pn-reply .back:hover,#pn-reply .foodToggle:hover{background:#f1dfc2;border-color:#926842}
+#pn-reply .party{margin:15px 0 13px}
+#pn-reply .party-line{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:500;line-height:1.4}
+#pn-reply .party-line small{display:block;margin:2px 0 0;font-size:13px}
+#pn-reply .guest-stepper{display:grid;grid-template-columns:44px clamp(65px,18vw,83px) 44px;align-items:center;background:#fcf3e5;border:1px solid #d6bc98;border-radius:30px;padding:2px;color:var(--wine)}
+#pn-reply .guest-stepper button{border-radius:50%;display:grid;place-items:center;background:var(--wine);color:#fffaf1;cursor:pointer;box-shadow:inset 0 0 0 3px #fcf3e5;-webkit-tap-highlight-color:transparent}
+#pn-reply .guest-stepper button:disabled{opacity:1;color:#a9947d;background:#eee2d1;cursor:default}
+#pn-reply .guest-stepper button:focus-visible{outline:2px solid var(--wine);outline-offset:1px}
+#pn-reply .guest-stepper button:active:not(:disabled){transform:scale(.91);box-shadow:inset 0 0 0 3px #fcf3e5}
+#pn-reply .guest-stepper .guest-total{display:flex;align-items:center;justify-content:center;gap:4px;font-size:14px;white-space:nowrap}
+#pn-reply .guest-stepper .guest-total b{font-size:21px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+#pn-reply .plus{display:grid;gap:7px;margin-top:11px}
+#pn-reply .plus label{position:relative}
+#pn-reply .plus label b{display:grid;place-items:center;position:absolute;top:50%;left:10px;transform:translateY(-50%);width:25px;height:25px;border-radius:50%;font:500 14px/1 var(--body);color:var(--wine);background:#f6e9d7;pointer-events:none}
+#pn-reply .plus input{margin:0;padding:8px 10px 8px 45px;min-height:45px}
+@media(max-width:350px){
+ #pn-reply .party-line{font-size:15px}
+ #pn-reply .party-line small{font-size:12px}
+ #pn-reply .guest-stepper .guest-total{gap:3px;font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #pn-reply .plus label:not([hidden]){animation:pn-in .25s ease-out}
+ #pn-reply .guest-stepper button{transition:transform .15s,background-color .2s}
+}
+#pn-reply button:active:not(:disabled){transform:translateY(1px);box-shadow:none;filter:brightness(.91)}
+@media(hover:hover){#pn-reply .back:hover,#pn-reply .foodToggle:hover{background:#f1dfc2;border-color:#926842}
 #pn-reply .send:hover,#pn-reply .accept:hover{background:#5a2e2a}}
-@media(max-width:410px){#pn-reply .row{gap:7px}#pn-reply .row span{font-size:15px;gap:5px}}
-@media(max-width:360px){#pn-reply .row{gap:6px}#pn-reply .row span{gap:4px}}
-#pn-reply .plus{margin-top:12px;padding-inline-start:13px;border-left:2px solid #d5b791}
-#pn-reply .plus label+label{margin-top:9px}
 #pn-reply .foodToggle{margin-top:16px;min-height:48px;padding:6px 12px;border-radius:12px;border:1px solid #d9c4a6;background:#fff9ef;display:flex;align-items:center;gap:7px;font-weight:500;font-size:15px;color:var(--wine);text-align:left;width:100%}
 #pn-reply .foodToggle b{font:23px Georgia;margin-left:auto;text-align:center;width:28px;border-radius:50%;background:#f2e4d1;flex:none}
 #pn-reply .foodBox textarea{margin-top:8px}
@@ -97,7 +107,7 @@ html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
  @keyframes pn-ink{from{stroke-dashoffset:250}}
  @keyframes pn-lift{from{transform:translateY(18px)}}
 }
-@media(max-width:360px){#pn-reply .controls{gap:8px}#pn-reply .row span{font-size:14px}#pn-reply .choose{padding:10px;gap:7px;font-size:15px}#pn-reply .art{width:126px;height:85px}#pn-reply .summary div{font-size:14px}}
+@media(max-width:360px){#pn-reply .controls{gap:8px}#pn-reply .choose{padding:10px;gap:7px;font-size:15px}#pn-reply .art{width:126px;height:85px}#pn-reply .summary div{font-size:14px}}
 @media(max-height:620px){#pn-reply .pages{padding-block:10px}#pn-reply footer{padding-block:9px}#pn-reply .field,#pn-reply fieldset{margin-top:10px}}
 #pn-reply.tight header,#pn-reply.tight .meter{display:none}
 #pn-reply.tight footer{padding-block:7px}
@@ -219,9 +229,18 @@ modal.innerHTML=`
    <label class="field"><span data-en="Nickname">ชื่อเล่น</span><input name="guest" maxlength="100" autocomplete="nickname" placeholder="ชื่อที่ปิ่นหรือนินจาใช้เรียกคุณ" data-hint="What do Ninja and Pin call you?" enterkeyhint="next" required></label>
    <label class="phone field"><span data-en="Mobile number">เบอร์โทรศัพท์</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" enterkeyhint="done" required></label>
    <div class="party">
-   <fieldset><legend data-en="Number of guests, including you">จำนวนคนที่มา (รวมคุณด้วย)</legend>
-   <div class="row sizes"><label><input name="party" type="radio" value="1" checked><span>1</span></label><label><input name="party" type="radio" value="2"><span>2</span></label><label><input name="party" type="radio" value="3"><span>3</span></label><label><input name="party" type="radio" value="4"><span>4</span></label></div></fieldset>
-   <div class="plus" hidden></div>
+    <div class="party-line" role="group" aria-labelledby="pn-size-label">
+     <div id="pn-size-label"><span data-en="Party size">มากันกี่คน</span><small data-en="Including you">นับรวมคุณด้วย</small></div>
+     <div class="guest-stepper">
+      <button class="fewer" type="button" aria-controls="pn-guests"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <div class="guest-total" role="status" aria-atomic="true"><b></b> <span></span></div>
+      <button class="more" type="button" aria-controls="pn-guests"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+     </div>
+    </div>
+    <fieldset id="pn-guests" hidden>
+     <legend data-en="Other guests’ nicknames">ชื่อเล่นคนที่มาด้วย</legend>
+     <div class="plus"></div>
+    </fieldset>
    </div>
    <fieldset><legend data-en="Guest of">คุณเป็นแขกของใคร</legend>
    <div class="hosts">
@@ -334,20 +353,45 @@ const error=(msg,field)=>{
     field.scrollIntoView({block:'center',behavior:'instant'});
   }
 };
-for(let i=1;i<4;i++){
- const label=document.createElement('label');
- label.innerHTML='<span data-en="Guest '+i+'’s nickname">ชื่อเล่นผู้ติดตามคนที่ '+i+'</span><input name="extra'+i+'" maxlength="100" autocomplete="off" required>';
- $('.plus').append(label);
-}
-function quantity(){
-  count=Number(fields.party.value);
-  $('.plus').hidden=count===1;
-  [...$('.plus').children].forEach((label,i)=>{
-    label.hidden=i>=count-1;
-    label.querySelector('input').disabled=label.hidden;
+const maxParty=4, fewer=$('.fewer'), more=$('.more'), total=$('.guest-stepper .guest-total');
+const companions=Array.from({length:maxParty-1},(_,index)=>{
+  const n=index+1;
+  const label=document.createElement('label');
+  label.innerHTML='<b aria-hidden="true">'+n+'</b><input name="extra'+n+'" maxlength="100" autocomplete="off" required>';
+  $('.plus').append(label);
+  const input=label.querySelector('input');
+  input.addEventListener('keydown',event=>{
+    if(event.key!=='Enter'||event.isComposing)return;
+    event.preventDefault();
+    if(n<count-1)fields['extra'+(n+1)].focus();
+    else input.blur();
+  });
+  return input;
+});
+function quantity(next=count){
+  const previous=count;
+  count=Math.min(maxParty,Math.max(1,next));
+  fewer.disabled=count===1;
+  more.disabled=count===maxParty;
+  fewer.setAttribute('aria-label',t('ลดจำนวนคน','Remove a guest'));
+  more.setAttribute('aria-label',t('เพิ่มจำนวนคน','Add a guest'));
+  const number=total.querySelector('b');
+  number.textContent=count;
+  total.querySelector('span').textContent=t('คน',count===1?'guest':'guests');
+  if(previous!==count&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const y=previous<count?6:-6;
+    number.animate?.([{opacity:.25,transform:'translateY('+y+'px)'},{opacity:1,transform:'translateY(0)'}],{duration:210,easing:'ease-out'});
+  }
+  $('#pn-guests').hidden=count===1;
+  companions.forEach((input,i)=>{
+    input.disabled=input.parentElement.hidden=i>=count-1;
+    input.placeholder=t('ชื่อเล่น','Nickname');
+    input.setAttribute('aria-label',t('ชื่อเล่นผู้ติดตามคนที่ '+(i+1),'Guest '+(i+1)+' nickname'));
+    input.enterKeyHint=i<count-2?'next':'done';
   });
 }
-$('.sizes').onchange=quantity;
+fewer.onclick=()=>{error('');quantity(count-1);};
+more.onclick=()=>{error('');quantity(count+1);};
 function showFood(visible){
   $('.foodToggle').setAttribute('aria-expanded',String(visible));
   $('.foodToggle b').textContent=visible?'−':'+';
@@ -428,6 +472,7 @@ lang.onclick=()=>{
     if(!el.dataset.th)el.dataset.th=el.placeholder;
     el.placeholder=t(el.dataset.th,el.dataset.hint);
   });
+  quantity();
   page(step);
 };
 modal.querySelectorAll('[data-answer]').forEach(btn=>btn.onclick=()=>{
@@ -465,7 +510,7 @@ function check(p){
  if(!p.name)return error(t('กรุณาใส่ชื่อเล่น','Please enter your nickname.'),fields.guest);
  if(p.yes&&!/^\+?\d{8,15}$/.test(p.phone))return error(t('กรุณาตรวจเบอร์โทรศัพท์อีกครั้ง','Please check your phone number.'),fields.phone);
  const i=p.guests.indexOf('');
- if(i>=0)return error(t('ใส่ชื่อเล่นผู้ติดตามคนที่ '+(i+1),'Please enter guest '+(i+1)+'’s nickname.'),fields['extra'+(i+1)]);
+ if(i>=0)return error(t('กรุณาใส่ชื่อเล่นคนที่ '+(i+1),'Please enter guest '+(i+1)+'’s nickname.'),fields['extra'+(i+1)]);
  if(!p.side)return error(t('เลือกว่าคุณเป็นแขกของใคร','Please choose who invited you.'),fields.side[0]);
  if(p.yes&&!p.slot)return error(t('เลือกช่วงที่สะดวกมาร่วมงาน','Please choose when you’ll join us.'),fields.slot[0]);
  return true;
@@ -500,7 +545,7 @@ f.onsubmit=async e=>{
    const r=await res.json();
    if(!res.ok||r.status!=='saved'||r.id!==requestId)throw Error('no confirmation');
    receipt={yes:p.yes,slot:p.slot,count:p.count,name:p.name};
-   f.reset();quantity();showFood(false);attempt=requestId='';
+   f.reset();quantity(1);showFood(false);attempt=requestId='';
    $('.summary').replaceChildren();
    open.textContent=t('บันทึกคำตอบแล้ว ♡','RSVP saved ♡');
    page(3);

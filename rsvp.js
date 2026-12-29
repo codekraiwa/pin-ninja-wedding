@@ -54,10 +54,19 @@ html:has(#pn-reply[open]){overflow:hidden;scroll-snap-type:none}
 #pn-reply input::placeholder,#pn-reply textarea::placeholder{color:#8c7c6a;font-weight:400}
 #pn-reply :is(input,textarea):focus{outline:2px solid #9b734f;outline-offset:0}
 #pn-reply fieldset{padding:0;border:0;min-width:0}
-#pn-reply .party{margin:15px 0 13px}
-#pn-reply .party-line{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:500;line-height:1.4}
-#pn-reply .party-line small{display:block;margin:2px 0 0;font-size:13px}
-#pn-reply .guest-stepper{display:grid;grid-template-columns:44px clamp(65px,18vw,83px) 44px;align-items:center;background:#fcf3e5;border:1px solid #d6bc98;border-radius:30px;padding:2px;color:var(--wine)}
+#pn-reply .party{margin:11px 0 12px}
+#pn-reply .party-line{font-weight:500;line-height:1.4}
+#pn-reply .party-line small{margin-inline-start:8px;font-size:13px}
+#pn-reply .guest-stepper{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;background:#fcf3e5;border:1px solid #d6bc98;border-radius:30px;padding:3px;margin-top:6px;color:var(--wine)}
+#pn-reply .guest-preview{display:flex;align-items:center;justify-content:center;gap:clamp(6px,2vw,10px);padding:0 4px}
+#pn-reply .guest-preview .guest-total{flex:none}
+#pn-reply .guest-faces{display:flex;align-items:center;min-width:0;stroke:#5e3c2e;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+#pn-reply .guest-faces svg{display:block;width:0;min-width:0;height:44px;opacity:0;transform-origin:50% 85%;transform:translateY(5px) scale(.55) rotate(8deg)}
+#pn-reply .guest-faces .present{width:42px;opacity:1;transform:none}
+@media(prefers-reduced-motion:no-preference){
+ #pn-reply .guest-faces svg{transition:width .28s ease-in-out,opacity .16s ease,transform .22s ease-in}
+ #pn-reply .guest-faces .present{transition:width .28s ease-in-out,opacity .22s .04s ease,transform .42s cubic-bezier(.26,1.62,.44,1)}
+}
 #pn-reply .guest-stepper button{border-radius:50%;display:grid;place-items:center;background:var(--wine);color:#fffaf1;cursor:pointer;box-shadow:inset 0 0 0 3px #fcf3e5;-webkit-tap-highlight-color:transparent}
 #pn-reply .guest-stepper button:disabled{opacity:1;color:#a9947d;background:#eee2d1;cursor:default}
 #pn-reply .guest-stepper button:focus-visible{outline:2px solid var(--wine);outline-offset:1px}
@@ -233,7 +242,44 @@ modal.innerHTML=`
      <div id="pn-size-label"><span data-en="Party size">มากันกี่คน</span><small data-en="Including you">นับรวมคุณด้วย</small></div>
      <div class="guest-stepper">
       <button class="fewer" type="button" aria-controls="pn-guests"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-      <div class="guest-total" role="status" aria-atomic="true"><b></b> <span></span></div>
+      <div class="guest-preview">
+       <div class="guest-faces" aria-hidden="true">
+        <svg viewBox="3 2 42 44">
+         <path fill="#93a28a" d="M8 42Q11 34 24 34T40 42Q24 47 8 42Z"/>
+         <path fill="#fffbef" d="m16 36 8 7 8-7"/>
+         <path fill="#ffe7cd" d="M10 22C4 20 4 29 11 29C14 40 34 40 37 29C44 29 44 20 38 22V15H10Z"/>
+         <path fill="#704934" d="M10 24Q5 18 10 12Q11 8 18 8Q24 3 32 8Q42 9 38 24L34 18Q29 19 25 15Q23 20 14 21L15 17Z"/>
+         <path d="M14 13Q17 10 20 11M24 10Q28 9 30 11" fill="none" stroke="#b37b54"/>
+         <use href="#pn-smile"/>
+        </svg>
+        <svg viewBox="3 2 42 44">
+         <path fill="#905b41" d="M6 36Q9 31 8 22C6 0 41 0 40 22Q39 30 42 36Q37 41 24 40T6 36Z"/>
+         <path fill="#d3978c" d="M10 42Q12 35 24 34Q36 35 38 42Q24 47 10 42Z"/>
+         <path fill="#fff8e6" d="M17 36Q19 43 24 38Q29 43 31 36Z"/>
+         <path fill="#ffebd6" d="M11 22Q20 21 24 14Q29 20 37 21C40 43 8 43 11 22Z"/>
+         <use href="#pn-smile"/>
+         <path fill="#fff5d5" stroke="#955d39" stroke-width="1" d="M35 13C32 8 29 13 33 15C28 17 33 21 35 17C37 21 42 17 37 15C41 13 37 9 35 13Z"/>
+         <circle cx="35" cy="15" r="1.3" fill="#dca951" stroke="none"/>
+        </svg>
+        <svg viewBox="3 2 42 44">
+         <path fill="#deb378" d="M9 42Q12 34 24 34T39 42Q24 47 9 42Z"/>
+         <path fill="#fff9ee" d="m17 36 7 7 7-7Z"/>
+         <path fill="#f6d2b0" d="M10 21C4 19 4 29 11 29Q13 37 24 37T37 29C44 29 44 19 38 21V15H10Z"/>
+         <path fill="#513832" d="M10 23Q4 20 9 14Q8 8 15 9Q19 3 24 7Q30 3 34 9Q40 8 39 14Q44 21 38 23L35 18Q31 20 28 17Q24 21 20 17Q16 20 13 18Z"/>
+         <use href="#pn-smile"/>
+         <g fill="none" stroke-width="1.2"><circle cx="17" cy="25" r="5.3"/><circle cx="31" cy="25" r="5.3"/><path d="M22.3 25Q24 23 25.7 25"/></g>
+        </svg>
+        <svg viewBox="3 2 42 44">
+         <path fill="#604233" d="M10 19C-2 17 6 4 14 12Q25 5 34 12C42 4 50 17 38 19Q41 32 33 33H15Q7 32 10 19Z"/>
+         <path fill="#9e8ca2" d="M10 42Q13 34 24 34T38 42Q24 47 10 42Z"/>
+         <path fill="#ffe8d0" d="M10 22Q17 23 19 17L21 21Q27 21 30 16Q32 22 38 22C39 42 9 42 10 22Z"/>
+         <use href="#pn-smile"/>
+         <path d="M12 16Q24 6 36 16" stroke="#e6bb8a" fill="none" stroke-width="2"/>
+         <path fill="#f0beaa" stroke-width="1" d="M15 12Q7 4 9 14L15 13Q22 19 20 10Z"/>
+        </svg>
+       </div>
+       <div class="guest-total" role="status" aria-atomic="true"><b></b> <span></span></div>
+      </div>
       <button class="more" type="button" aria-controls="pn-guests"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
      </div>
     </div>
@@ -353,6 +399,7 @@ const error=(msg,field)=>{
     field.scrollIntoView({block:'center',behavior:'instant'});
   }
 };
+const guestFaces=[...$('.guest-faces').children];
 const maxParty=4, fewer=$('.fewer'), more=$('.more'), total=$('.guest-stepper .guest-total');
 const companions=Array.from({length:maxParty-1},(_,index)=>{
   const n=index+1;
@@ -371,6 +418,7 @@ const companions=Array.from({length:maxParty-1},(_,index)=>{
 function quantity(next=count){
   const previous=count;
   count=Math.min(maxParty,Math.max(1,next));
+  guestFaces.forEach((face,index)=>face.classList.toggle('present',index<count));
   fewer.disabled=count===1;
   more.disabled=count===maxParty;
   fewer.setAttribute('aria-label',t('ลดจำนวนคน','Remove a guest'));

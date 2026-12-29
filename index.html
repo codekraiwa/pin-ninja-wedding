@@ -585,6 +585,55 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 @media print{.schedule .schedule-list::before{transform:translateX(-50%)!important;animation:none!important}.schedule .schedule-list li::after{animation:none!important;opacity:1!important}}
 
+
+/* A clear primary invitation action, with the ceremony and reception start times. */
+#rsvp .closing-event{display:grid;justify-items:center;gap:7px;color:var(--ink);font-size:clamp(13px,3.75vw,16px);line-height:1.45}
+#rsvp .closing-date{font-weight:500;line-height:1.4}
+#rsvp .closing-event-hours{display:flex;justify-content:center;align-items:center;gap:11px;max-width:100%;color:var(--umber)}
+#rsvp .closing-event-hours>span{display:flex;align-items:baseline;justify-content:center;gap:3px;white-space:nowrap;font-size:clamp(11px,3.15vw,13px)}
+#rsvp .closing-event-hours>span+span{border-left:1px solid #cbb18b;padding-left:11px}
+#rsvp .closing-event-hours time{font:600 clamp(21px,5.5vw,25px)/1 var(--display);font-variant-numeric:lining-nums tabular-nums;color:#74423b}
+#rsvp .closing-event-hours small{font-size:inherit}
+#rsvp .closing-place{font-size:clamp(12px,3.6vw,15px);line-height:1.4}
+#rsvp .rsvp{margin:clamp(17px,3svh,25px) auto 4px;padding:clamp(14px,2.4svh,19px) 0 13px;border-top:1px solid #d7c4a7;border-bottom:1px solid #d7c4a7}
+#rsvp .rsvp button.action.solid{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;
+  width:min(100%,310px);min-height:75px;margin:0 auto;padding:10px 40px 12px;
+  border:1px solid #763f39;border-radius:12px;
+  background:linear-gradient(145deg,#95554b 0%,#794039 56%,#66332d 100%);
+  color:#fff9eb;font-weight:600;font-size:clamp(17px,4.9vw,21px);line-height:1.25;
+  box-shadow:0 5px 0 #552d2a,0 11px 19px #69403832;
+  touch-action:manipulation;transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
+}
+#rsvp .rsvp button.action.solid::before{content:"";position:absolute;inset:4px;border:1px solid #e6c99e8c;border-radius:8px;pointer-events:none}
+#rsvp .rsvp button.action.solid::after{content:"→";font:500 25px/1 var(--display);position:absolute;right:15px;top:50%;transform:translateY(-50%);color:#f4dec0;pointer-events:none}
+#rsvp .rsvp button.action.solid span{font-family:var(--display);font-size:14px;font-weight:600;letter-spacing:.24em;color:#f4dec0}
+#rsvp .rsvp button.action.solid:hover{filter:brightness(1.07);transform:translateY(-2px);box-shadow:0 7px 0 #552d2a,0 14px 21px #6940383b}
+#rsvp .rsvp button.action.solid:active{transform:translateY(3px);box-shadow:0 2px 0 #552d2a,0 5px 9px #69403832}
+#rsvp .rsvp button.action.solid:focus-visible{outline:2px solid #a77c4b;outline-offset:5px}
+#rsvp .rsvp p{margin:15px 0 0;font-size:clamp(12px,3.45vw,14px);color:#77583e}
+#rsvp .content>button[data-go="0"]{font-size:clamp(12px,3.5vw,14px);min-height:44px;border-color:#b49a7b;color:#745940;padding:7px 17px;box-shadow:none}
+@media(prefers-reduced-motion:no-preference){
+  #rsvp.is-active .rsvp button.action.solid{animation:rsvp-lift .8s .66s cubic-bezier(.22,.8,.24,1) both}
+  @keyframes rsvp-lift{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}
+}
+@media(max-width:350px){
+  #rsvp .closing-event-hours{gap:7px}
+  #rsvp .closing-event-hours>span+span{padding-left:7px}
+  #rsvp .closing-event-hours>span{gap:2px}
+  #rsvp .rsvp button.action.solid{padding-inline:30px}
+  #rsvp .rsvp button.action.solid::after{right:10px;font-size:22px}
+}
+@media(max-height:690px){
+  #rsvp .content{padding-block:18px}
+  #rsvp .closing-event{gap:5px}
+  #rsvp .rsvp{margin:13px auto 0;padding:11px 0 9px}
+  #rsvp .rsvp button.action.solid{min-height:61px;padding-block:7px 9px}
+  #rsvp .rsvp p{margin-top:12px}
+  #rsvp .content>button[data-go="0"]{margin-top:9px}
+}
+@media(max-height:610px){#rsvp.scene{padding-block:43px 74px}#rsvp .monogram{width:67px;margin-bottom:6px}#rsvp .closing-event{gap:4px}#rsvp .content{padding-block:14px}}
+
 </style>
 </head>
 <body>
@@ -664,7 +713,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div class="monogram pn-signature" role="img" aria-label="Pin &amp; Ninja"><svg viewBox="54 70 876 576" aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink"><use xlink:href="#pn-original"/></svg></div>
 <h2 id="closing-title">Can't wait to<br>see you there!</h2>
 <hr class="rule">
-<p class="th">28 มีนาคม 2570<br>Eastin Grand Hotel Phayathai</p>
+<div class="closing-event">
+  <p class="closing-date">28 มีนาคม 2570</p>
+  <div class="closing-event-hours" aria-label="เวลาเริ่มพิธีเช้าและงานเลี้ยง">
+    <span><time datetime="2027-03-28T08:00:00+07:00">08:00</time> น. <small>พิธีเช้า</small></span>
+    <span><time datetime="2027-03-28T12:00:00+07:00">12:00</time> น. <small>งานเลี้ยง</small></span>
+  </div>
+  <p class="closing-place">Eastin Grand Hotel Phayathai</p>
+</div>
 <div class="rsvp"><p class="eyebrow">RSVP</p><p class="th" id="rsvp-note">การตอบรับเข้าร่วมงานจะเปิดให้ใช้งานเร็ว ๆ นี้</p><a id="rsvp-link" class="action solid" hidden>ตอบรับเข้าร่วมงาน</a></div>
 <button type="button" class="action" data-go="0">กลับหน้าแรก <span class="arrow" aria-hidden="true">↑</span></button>
 </div>

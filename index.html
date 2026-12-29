@@ -37,11 +37,12 @@ h1,h2,h3{font-family:var(--display);font-weight:500}
 h2{font-size:clamp(42px,11vw,68px);line-height:.96;letter-spacing:-.04em;color:var(--umber)}
 h3{font-size:1.75rem;line-height:1.05}
 p{line-height:1.65}
-.th,.action,.schedule-list strong,#rsvp .rsvp p{font-family:var(--thai-invite)}
+.th,.action,.schedule-list strong,.photo,#moment-view img,#rsvp .rsvp p{font-family:var(--thai-invite)}
 .th{font-size:.93rem;font-weight:500;line-height:1.8}
 .action{line-height:1.5}
 #pn-reply:lang(th){--body:var(--thai-invite)}
-#pn-reply:lang(th) .review-title,#pn-reply:lang(en) .lang{font-family:var(--thai-invite)}
+#pn-reply:lang(th) .review-title,#pn-reply:lang(en) .lang,
+#pn-reply:lang(th) input[type="tel"]::placeholder{font-family:var(--thai-invite)}
 #pn-reply:lang(th) :is(.lang,.times time,input[type="tel"],.link-text,.guest-total b,.plus label b){font-family:var(--latin-body)}
 #pn-reply:lang(th) :is(.choose,.send,.back,.times span,.hosts span){line-height:1.45}
 #pn-reply:lang(th) .times small+b{font-size:clamp(12.5px,3.76vw,16px)}

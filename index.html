@@ -701,8 +701,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   border:1px solid #bd9865;background:#efd8b4;touch-action:pan-y pinch-zoom
 }
 #venue .venue-view,#venue .venue-window::after{position:absolute;inset:0;pointer-events:none}
-#venue .venue-view{opacity:0;transition:opacity 0s 1.1s}
-#venue .venue-view.showing{opacity:1;z-index:1;transition:opacity 1.1s ease-in-out}
+/* Keep the outgoing photo opaque underneath until the new photo covers it. */
+#venue .venue-view{--dissolve:1.4s;opacity:0}
+#venue .venue-view.leaving{transition:opacity 0s var(--dissolve)}
+#venue .venue-view.showing{opacity:1;z-index:1;transition:opacity var(--dissolve) cubic-bezier(.37,0,.63,1)}
 #venue .venue-view img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 39%}
 #venue .venue-view:nth-child(3) img{object-position:38% 50%}
 #venue .venue-view:first-child img{object-position:27% 50%}
@@ -725,11 +727,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #venue .venue-view i:nth-of-type(2){--delay:1.35s;width:10px;height:15px}
 #venue .venue-view i:nth-of-type(3){--delay:2.4s;width:8px;height:12px}
 @media(prefers-reduced-motion:no-preference){
-  #venue.is-active .venue-picture .showing{animation:venue-drift 6s ease-in-out both}
-  #venue.is-active .venue-picture .showing i{animation:venue-glint 3.65s var(--delay,.55s) ease-in-out infinite}
-  #venue.is-active .venue-picture.paused .showing,#venue.is-active .venue-picture.paused .showing i{animation-play-state:paused}
+  #venue.is-active .venue-picture :is(.showing,.leaving){animation:venue-drift calc(4s + var(--dissolve)) ease-in-out both}
+  #venue.is-active .venue-picture :is(.showing,.leaving) i{animation:venue-glint 3.65s var(--delay,.55s) ease-in-out infinite}
+  #venue.is-active .venue-picture.paused :is(.showing,.leaving),#venue.is-active .venue-picture.paused :is(.showing,.leaving) i{animation-play-state:paused}
   @keyframes venue-glint{0%,36%,100%{opacity:0;scale:.45}16%{opacity:.95;scale:1}}
-  @keyframes venue-drift{from{transform:scale(1.055)}to{transform:scale(1)}}
+  @keyframes venue-drift{from{transform:scale(1.04)}to{transform:scale(1)}}
 }
 @media print{#venue .venue-controls,#venue .venue-view:not(.showing){display:none!important}}
 #venue-title{margin:clamp(19px,3.3svh,32px) auto 0;font-size:clamp(39px,min(12vw,6.15svh),58px);
@@ -1087,7 +1089,7 @@ const venueTour=(()=>{
     play.setAttribute('aria-label',paused?'สลับภาพอัตโนมัติ':'หยุดสลับภาพ');
     frame.classList.toggle('paused',paused);
     if(!paused&&!document.hidden&&section.classList.contains('is-active')){
-      timer=setTimeout(()=>show(requested+1),5000);
+      timer=setTimeout(()=>show(requested+1),4000);
     }
   }
   function show(next,manual=false){
@@ -1096,8 +1098,10 @@ const venueTour=(()=>{
     requested=target;
     const photo=slides[target].querySelector('img');
     if(photo.naturalWidth){
+      const previous=index;
       index=target;
       slides.forEach((slide,i)=>{
+        if(previous!==index)slide.classList.toggle('leaving',i===previous);
         slide.classList.toggle('showing',i===index);
         slide.setAttribute('aria-hidden',String(i!==index));
         if(i===index)picks[i].setAttribute('aria-current','true');
@@ -1109,6 +1113,9 @@ const venueTour=(()=>{
   picks.forEach((button,i)=>{
     button.addEventListener('click',()=>show(i,true));
     const image=slides[i].querySelector('img');
+    slides[i].addEventListener('transitionend',e=>{
+      if(e.target===slides[i]&&e.propertyName==='opacity'&&i!==index)slides[i].classList.remove('leaving');
+    });
     image.addEventListener('error',()=>{
       button.disabled=true;
       button.hidden=true;

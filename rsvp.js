@@ -416,10 +416,10 @@ modal.innerHTML=`
       <input class="link-text" readonly hidden aria-label="ลิงก์แก้ไขส่วนตัว" autocomplete="off">
       <div class="copy-info" role="status"></div>
       <p class="edit-note" data-en="Keep this link private. Anyone with it can view and change your RSVP.">เก็บลิงก์ไว้ใช้กับเครื่องอื่น ใครที่มีลิงก์นี้จะดูและแก้คำตอบของคุณได้</p>
-      <button class="forget" type="button" data-en="Forget this device">ลืมคำตอบบนเครื่องนี้</button>
+      <button class="forget" type="button" data-en="Remove edit link from this device">ลบลิงก์แก้ไขออกจากเครื่องนี้</button>
       <div hidden class="forget-confirm">
-        <p data-en="Your reply stays saved. Copy the link first to edit it later.">คำตอบยังอยู่ในระบบ อย่าลืมคัดลอกลิงก์ไว้ก่อนนะ</p>
-        <button class="remove" type="button" data-en="Forget device">ยืนยันลืมเครื่องนี้</button>
+        <p data-en="Your reply stays saved. Copy the link first to edit it later.">คำตอบที่ส่งไว้จะยังอยู่ หากต้องการแก้ไขภายหลัง กรุณาคัดลอกลิงก์เก็บไว้ก่อน</p>
+        <button class="remove" type="button" data-en="Remove link">ยืนยันลบลิงก์</button>
         <button class="cancel-remove" type="button" data-en="Cancel">ยกเลิก</button>
       </div>
     </div>
@@ -707,7 +707,7 @@ function renderTools(){
   reloadReply.hidden=true;
   if(step===3){
     clearCopied();
-    if(!storedOK)copyInfo.textContent=t('เครื่องนี้จำคำตอบไม่ได้ กรุณาคัดลอกลิงก์ไว้','Save the link. This browser cannot remember your reply.');
+    if(!storedOK)copyInfo.textContent=t('บันทึกลิงก์แก้ไขในเครื่องนี้ไม่ได้ กรุณาคัดลอกลิงก์เก็บไว้','This browser couldn’t save your edit link. Please copy it for later.');
     if(changed)$('.thanks h2').textContent=t('แก้ไขคำตอบแล้วครับ/ค่ะ','Your reply has been updated');
   }
   if(step===2&&revision)send.textContent=t('บันทึกการแก้ไข','Save changes');
